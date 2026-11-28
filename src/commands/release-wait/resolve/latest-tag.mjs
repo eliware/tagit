@@ -1,11 +1,19 @@
 import isReleaseVersion from "../../../versioning/is-release-version.mjs";
-import parseSemver from "../../../versioning/parse-semver.mjs";
 import verifyReleaseTagStability from "./tag-stability.mjs";
 
+function compareComponents(left, right) {
+  const lengthDifference = left.length - right.length;
+  if (lengthDifference !== 0) return lengthDifference;
+  if (left === right) return 0;
+  return left > right ? 1 : -1;
+}
+
 function compareVersions(left, right) {
-  for (let index = 0; index < left.length; index += 1) {
-    if (left[index] > right[index]) return 1;
-    if (left[index] < right[index]) return -1;
+  const leftParts = left.replace(/^v/, "").split(".");
+  const rightParts = right.replace(/^v/, "").split(".");
+  for (let index = 0; index < leftParts.length; index += 1) {
+    const difference = compareComponents(leftParts[index], rightParts[index]);
+    if (difference !== 0) return difference;
   }
   return 0;
 }
@@ -19,12 +27,7 @@ export default function resolveLatestReleaseTag(execFileSync) {
   const releaseTags = tags.filter((candidate) => isReleaseVersion(candidate.replace(/^v/, "")));
   const tag = releaseTags.reduce((latest, candidate) => {
     if (!latest) return candidate;
-    return compareVersions(
-      parseSemver(candidate.replace(/^v/, "")),
-      parseSemver(latest.replace(/^v/, "")),
-    ) > 0
-      ? candidate
-      : latest;
+    return compareVersions(candidate, latest) > 0 ? candidate : latest;
   }, null);
   if (!tag) throw new Error(`Latest tag is not a semantic release tag: ${tags[0] ?? "none"}`);
   const version = tag.replace(/^v/, "");
