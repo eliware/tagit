@@ -1,8 +1,12 @@
-import buildReleasePublicationPlan from "./plan.mjs";
+import selectReleasePublicationTargets from "../../../release/publication/targets.mjs";
 import verifyReleasePublicationWorkflow from "./workflow.mjs";
 
 export default function verifyReleasePublicationWorkflowPlan(options) {
-  const plan = buildReleasePublicationPlan(options.publication);
+  const selection = selectReleasePublicationTargets(options.publication);
+  const plan = {
+    ...selection,
+    applicable: options.publication.applicable || selection.ghcrApplicable,
+  };
   verifyReleasePublicationWorkflow({
     targets: plan.targets,
     publicationRuns: options.publicationRuns,

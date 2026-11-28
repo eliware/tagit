@@ -34,3 +34,41 @@ test("builds the publication plan and verifies its workflow targets", () => {
     log: options.log,
   });
 });
+
+test("returns an empty plan when publication does not apply", () => {
+  expect(
+    verifyReleasePublicationWorkflowPlan({
+      publication: {
+        applicable: false,
+        ghcrApplicable: false,
+        packageName: null,
+        isPrivate: null,
+      },
+      publicationRuns: [],
+      repo: "eliware/demo",
+      tag: "v1.0.0",
+      log: { info: jest.fn() },
+    }),
+  ).toEqual({ targets: [], ghcrApplicable: false, applicable: false });
+});
+
+test("marks an npm target as applicable", () => {
+  expect(
+    verifyReleasePublicationWorkflowPlan({
+      publication: {
+        applicable: true,
+        ghcrApplicable: false,
+        packageName: "demo",
+        isPrivate: false,
+      },
+      publicationRuns: [],
+      repo: "eliware/demo",
+      tag: "v1.0.0",
+      log: { info: jest.fn() },
+    }),
+  ).toEqual({
+    targets: [{ profile: "npm", packageName: "demo", isPrivate: false }],
+    ghcrApplicable: false,
+    applicable: true,
+  });
+});
