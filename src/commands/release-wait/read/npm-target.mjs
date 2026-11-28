@@ -1,4 +1,4 @@
-import validateNpmPublicationName from "./npm/publication-name.mjs";
+import readNpmPublicationName from "./npm/publication-name.mjs";
 
 export default function readNpmPublicationTarget(fs, packageData) {
   const npmWorkflow = fs.existsSync(".github/workflows/npm.yaml");
@@ -7,11 +7,6 @@ export default function readNpmPublicationTarget(fs, packageData) {
   const workflow = applicable
     ? { workflowPath: ".github/workflows/npm.yaml", profile: "npm" }
     : null;
-  const packageName = applicable
-    ? validateNpmPublicationName(
-        typeof packageData?.name === "string" ? packageData.name : null,
-        Boolean(packageData.private),
-      )
-    : null;
+  const packageName = applicable ? readNpmPublicationName(packageData) : null;
   return { applicable, packageName, workflow };
 }
