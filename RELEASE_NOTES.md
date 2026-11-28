@@ -4,8 +4,15 @@
 
 ### Changed
 
-- Report run links for the `main` CI workflow and each applicable tag workflow before directing users to release-wait. Do not wait for workflow results.
+- Report links for the `main` CI run and each applicable tag workflow after the release push. Direct users to `tagit release-wait` for final checks.
 - Update `@eliware/common` to 15.2.0.
+- Recognize the `upstream` executables through the exported `isCli` helper.
+- Refactor release-wait publication planning, runner-label selection, and npm result handling.
+
+### Fixed
+
+- Select the highest reachable stable release tag by numeric version components and verify that its commit remains reachable from `HEAD`.
+- Truncate `tagit notes` output when Git reaches its diff buffer limit.
 
 ## 15.2.2 — 2026-11-27
 
