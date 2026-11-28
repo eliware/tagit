@@ -1,7 +1,8 @@
 import showUpstreamHelp from "./help.mjs";
 import showUpstreamVersion from "./version.mjs";
+import getPackageJsonUrl from "./package-url.mjs";
 
-const packageJsonUrl = new URL("../../../../package.json", import.meta.url);
+const packageJsonUrl = getPackageJsonUrl(import.meta.url);
 
 export default function showUpstreamInformation(option, { readFileSync, log }) {
   if (option === "help") showUpstreamHelp(log);
