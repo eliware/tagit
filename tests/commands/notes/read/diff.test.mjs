@@ -21,10 +21,10 @@ test("reads and trims the source diff without generated files", () => {
   );
 });
 
-test("returns the bounded partial diff when Git reaches the output limit", () => {
+test("limits the partial diff when Git reaches the output limit", () => {
   const error = new Error("Output buffer limit reached.");
   error.code = "ENOBUFS";
-  error.stdout = "x".repeat(12001);
+  error.stdout = "x".repeat(48000);
   const execFileSync = jest.fn(() => {
     throw error;
   });
