@@ -18,9 +18,35 @@ test("builds arguments to list release CI runs", () => {
     "--workflow",
     ".github/workflows/ci.yaml",
     "--limit",
-    "1000",
+    "100",
     "--json",
-    "databaseId,createdAt,headSha,headBranch",
+    "databaseId,createdAt,headSha,headBranch,url",
+  ]);
+});
+
+test("filters run links by branch when requested", () => {
+  expect(
+    buildReleaseCiArgs("eliware/demo", {
+      action: "list",
+      branch: "main",
+      headSha: "abc",
+      workflowPath: ".github/workflows/ci.yaml",
+    }),
+  ).toEqual([
+    "run",
+    "list",
+    "--repo",
+    "eliware/demo",
+    "--commit",
+    "abc",
+    "--workflow",
+    ".github/workflows/ci.yaml",
+    "--branch",
+    "main",
+    "--limit",
+    "100",
+    "--json",
+    "databaseId,createdAt,headSha,headBranch,url",
   ]);
 });
 

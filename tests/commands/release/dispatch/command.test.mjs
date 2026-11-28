@@ -11,6 +11,7 @@ const base = () => ({
   gitOperations: jest.fn(),
   runPreflight: jest.fn(() => ({ test: { passed: true } })),
   verifyRelease: jest.fn(),
+  reportReleaseRunLinks: jest.fn(),
 });
 
 test("requires an explicit release version", async () => {

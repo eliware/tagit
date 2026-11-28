@@ -27,13 +27,13 @@ Use the exact version from `package.json`. Tagit runs preflight on the current c
 
 Tagit pushes the commit and tag to `main` in one atomic operation. The operation updates both refs or leaves both unchanged.
 
-The release command exits after it pushes the release commit and tag. It does not wait for or inspect CI, publication workflows, or registry visibility.
+After the push, the release command reports links for the `main` CI run and each applicable tag workflow when GitHub lists them. It does not wait for workflows to complete.
 
 Use `tagit release --version X.Y.Z --dry-run` to check that the package version matches. The command skips preflight, the release commit, the tag, the push, and publication.
 
 ## Check the release
 
-After the release command exits, run:
+After the release command reports the run links, run:
 
 ```text
 tagit release-wait

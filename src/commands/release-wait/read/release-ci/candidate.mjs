@@ -8,12 +8,13 @@ export default async function readReleaseCiCandidate(
   headSha,
   tag,
   workflowPath = ".github/workflows/ci.yaml",
+  branch,
 ) {
   let runs;
   try {
     runs = await readReleaseCiJson(
       execFile,
-      buildReleaseCiArgs(repo, { action: "list", headSha, tag, workflowPath }),
+      buildReleaseCiArgs(repo, { action: "list", branch, headSha, tag, workflowPath }),
     );
   } catch (error) {
     if (error instanceof SyntaxError) error.code = "ERR_RELEASE_CI_LIST_JSON";

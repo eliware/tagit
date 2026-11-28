@@ -1,5 +1,12 @@
 # Release Notes
 
+## 15.2.3 — 2026-11-28
+
+### Changed
+
+- Report run links for the `main` CI workflow and each applicable tag workflow before directing users to release-wait. Do not wait for workflow results.
+- Update `@eliware/common` to 15.2.0.
+
 ## 15.2.2 — 2026-11-27
 
 ### Changed

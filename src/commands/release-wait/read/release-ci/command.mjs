@@ -1,4 +1,7 @@
-export default function buildReleaseCiArgs(repo, { action, headSha, workflowPath, databaseId }) {
+export default function buildReleaseCiArgs(
+  repo,
+  { action, branch, headSha, workflowPath, databaseId },
+) {
   if (action === "view")
     return [
       "run",
@@ -9,7 +12,7 @@ export default function buildReleaseCiArgs(repo, { action, headSha, workflowPath
       "--json",
       "databaseId,status,conclusion,headSha,jobs,url",
     ];
-  return [
+  const args = [
     "run",
     "list",
     "--repo",
@@ -19,8 +22,11 @@ export default function buildReleaseCiArgs(repo, { action, headSha, workflowPath
     "--workflow",
     workflowPath,
     "--limit",
-    "1000",
+    "100",
     "--json",
-    "databaseId,createdAt,headSha,headBranch",
+    "databaseId,createdAt,headSha,headBranch,url",
   ];
+  if (!branch) return args;
+  args.splice(8, 0, "--branch", branch);
+  return args;
 }

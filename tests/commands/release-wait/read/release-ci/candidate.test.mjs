@@ -22,6 +22,39 @@ test("reads and selects the release workflow candidate", async () => {
   expect(execFile.mock.calls[0][1]).not.toContain("--branch");
 });
 
+test("filters the candidate list by branch when requested", async () => {
+  const execFile = jest.fn((_command, _args, _options, callback) =>
+    callback(
+      null,
+      JSON.stringify([
+        {
+          databaseId: 8,
+          createdAt: "2026-01-01",
+          headSha: "abc",
+          headBranch: "main",
+          url: "https://github.com/eliware/demo/actions/runs/8",
+        },
+      ]),
+      "",
+    ),
+  );
+  await expect(
+    readReleaseCiCandidate(
+      execFile,
+      "eliware/demo",
+      "abc",
+      "v1.0.0",
+      ".github/workflows/ci.yaml",
+      "main",
+    ),
+  ).resolves.toMatchObject({
+    databaseId: 8,
+    url: "https://github.com/eliware/demo/actions/runs/8",
+  });
+  expect(execFile.mock.calls[0][1]).toContain("--branch");
+  expect(execFile.mock.calls[0][1]).toContain("main");
+});
+
 test("marks invalid candidate JSON as a release CI list error", async () => {
   const execFile = jest.fn((_command, _args, _options, callback) => callback(null, "{bad", ""));
   await expect(

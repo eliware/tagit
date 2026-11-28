@@ -53,7 +53,7 @@ Before release, set `package.json` to the intended version and complete the owne
 
 Run `tagit release --version X.Y.Z --dry-run` to check that the package version matches. The command skips preflight, the release commit, the tag, the push, and publication.
 
-The release command exits after it pushes the release commit and tag. It does not wait for or inspect CI, publication workflows, or registry visibility. Run `tagit release-wait` to verify CI, applicable publication workflows, and registry visibility. When no publication workflow applies, release-wait ends after tagged-commit CI passes.
+After it pushes the release commit and tag, the release command reports the `main` CI link and each applicable tag workflow link. It does not wait for workflows to complete. Run `tagit release-wait` to verify CI, applicable publication workflows, and registry visibility. When no publication workflow applies, release-wait ends after tagged-commit CI passes.
 
 If `.notag` exists, the release command reports that it skipped release actions. It does not create a release commit or tag, push release refs, or verify publication.
 

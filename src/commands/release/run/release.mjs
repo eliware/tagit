@@ -1,6 +1,14 @@
-import evaluateReleasePolicy from "./policy.mjs";
+import evaluateReleasePolicy from "../policy.mjs";
 
-export default async function runReleaseCommand({ options, fs, execFileSync, log, gitOperations }) {
+export default async function runReleaseCommand({
+  options,
+  fs,
+  execFileSync,
+  execFile,
+  log,
+  gitOperations,
+  reportReleaseRunLinks,
+}) {
   const policyResult = evaluateReleasePolicy(fs, options);
   if (policyResult === "template") {
     log.info(
@@ -12,7 +20,17 @@ export default async function runReleaseCommand({ options, fs, execFileSync, log
     log.info("Dry run passed: preflight, release commit, tag, push, and publication were skipped.");
     return;
   }
-  gitOperations(execFileSync, fs, log, options.version, { dryRun: options.dryRun });
+  const release = gitOperations(execFileSync, fs, log, options.version, {
+    dryRun: options.dryRun,
+  });
+  await reportReleaseRunLinks({
+    execFileSync,
+    execFile,
+    fs,
+    log,
+    version: options.version,
+    release,
+  });
   log.info(
     `Run tagit release-wait to check CI and applicable publication for v${options.version}.`,
   );
