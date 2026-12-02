@@ -49,3 +49,27 @@ test("reports missing scripts and unavailable harness packages", () => {
     ),
   ).toBe("invalid");
 });
+
+test("rejects a consumer command when the installed harness does not match", () => {
+  const mismatchedHarness = {
+    ...fs,
+    readFileSync: (file) =>
+      file === "node_modules/@eliware/test/package.json"
+        ? JSON.stringify({ name: "@eliware/test", version: "4.0.0" })
+        : JSON.stringify({
+            name: "demo",
+            scripts: { test: "eliware-test" },
+            devDependencies: { "@eliware/test": "^3.0.0" },
+          }),
+  };
+  expect(
+    validateTestCommand(
+      {
+        name: "demo",
+        scripts: { test: "eliware-test" },
+        devDependencies: { "@eliware/test": "^3.0.0" },
+      },
+      mismatchedHarness,
+    ),
+  ).toBe("invalid");
+});

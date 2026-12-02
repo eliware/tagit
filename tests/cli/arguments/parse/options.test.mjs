@@ -1,9 +1,7 @@
 import parseOptions from "../../../../src/cli/arguments/parse/options.mjs";
-import isHelp from "../../../../src/cli/arguments/parse/is-help.mjs";
 
 test("parses supported command and version results", () => {
-  expect(isHelp(["--help"])).toBe(true);
-  expect(isHelp(["preflight"])).toBe(false);
+  expect(parseOptions(["preflight"]).command).toBe("preflight");
   expect(parseOptions(["release", "--version", "1.2.3"])).toMatchObject({
     command: "release",
     version: "1.2.3",

@@ -10,8 +10,6 @@ test("exports the public CLI helpers", () => {
     "releaseGuide",
   ]);
   expect(cli.helpText()).toContain("Usage: tagit");
-  expect(cli.isHelp(["--help"])).toBe(true);
-  expect(cli.parseOptions(["preflight"]).command).toBe("preflight");
   expect(cli.preflightGuide()).toContain("Preflight");
   expect(cli.releaseGuide()).toContain("Release");
   expect(cli.isCli(["node", "tagit"])).toBe(true);

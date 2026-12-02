@@ -63,3 +63,14 @@ test("propagates full verification failures", async () => {
   verifyReleaseCompletion.mockRejectedValue(new Error("release check failed"));
   await expect(verifyRelease(execFileSync, fs, log, input)).rejects.toThrow("release check failed");
 });
+
+test.each([
+  ["invalid release input", { ...input, version: "next" }],
+  ["omitted release options", undefined],
+])("rejects %s before external inspection", async (_description, options) => {
+  const inspect = jest.fn();
+  const untouchedFs = { existsSync: jest.fn(), readFileSync: jest.fn() };
+  await expect(verifyRelease(inspect, untouchedFs, {}, options)).rejects.toThrow();
+  expect(inspect).not.toHaveBeenCalled();
+  expect(untouchedFs.existsSync).not.toHaveBeenCalled();
+});
