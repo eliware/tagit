@@ -1,6 +1,6 @@
 import validateRunRecords from "../../validate/run-records.mjs";
 import buildExactHeadRunCommand from "./command.mjs";
-import resolveExactHeadFallback from "./fallback.mjs";
+import readFallbackRuns from "./recent-runs.mjs";
 
 export default function readExactHeadRuns(execFileSync, headSha, repository, selectedRun) {
   const { repoArg, args } = buildExactHeadRunCommand(headSha, repository, selectedRun);
@@ -10,15 +10,9 @@ export default function readExactHeadRuns(execFileSync, headSha, repository, sel
       selectedRun && !Array.isArray(parsed) ? [{ ...selectedRun, ...parsed }] : parsed,
       headSha,
     );
-    const decision = selectedRun
-      ? { runs: listedRuns.filter((run) => run.headSha === headSha), fallbackArgs: null }
-      : resolveExactHeadFallback(listedRuns, headSha, repository);
-    const runs = decision.fallbackArgs
-      ? validateRunRecords(
-          JSON.parse(execFileSync("gh", decision.fallbackArgs, { encoding: "utf8" })),
-          headSha,
-        ).filter((run) => run.headSha === headSha)
-      : decision.runs;
+    const runs = selectedRun
+      ? listedRuns.filter((run) => run.headSha === headSha)
+      : readFallbackRuns(execFileSync, headSha, repository, listedRuns);
     return {
       repoArg,
       runs,
