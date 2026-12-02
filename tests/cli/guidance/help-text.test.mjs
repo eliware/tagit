@@ -13,6 +13,11 @@ test("documents dry-run behavior for push and release", () => {
   expect(helpText()).toContain("upstream [--dry-run] [merge-message...]");
 });
 
+test("documents upstream merge message constraints", () => {
+  expect(helpText()).toContain("Limit merge messages to 500 characters.");
+  expect(helpText()).toContain("Do not use control characters.");
+});
+
 test("does not advertise removed validation options", () => {
   expect(helpText()).not.toContain("--ignore-100x4");
   expect(helpText()).not.toContain("--ignore-monolith-limits");

@@ -16,6 +16,8 @@ export default function helpText() {
     "",
     "Standalone command:",
     "  upstream [--dry-run] [merge-message...]",
+    "                            Limit merge messages to 500 characters.",
+    "                            Do not use control characters.",
     "",
     "Ownership:",
     "  Project owners can run notes, push, and preflight.",
