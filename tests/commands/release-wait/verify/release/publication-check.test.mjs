@@ -3,7 +3,7 @@ import { jest } from "@jest/globals";
 const verifyReleasePublication = jest.fn();
 
 jest.unstable_mockModule(
-  "../../../../../src/commands/release-wait/verify/release/publication.mjs",
+  "../../../../../src/commands/release-wait/verify/release/publication/registries.mjs",
   () => ({ default: verifyReleasePublication }),
 );
 

@@ -1,5 +1,5 @@
 import buildReleasePublicationPlan from "./publication/plan.mjs";
-import verifyReleasePublication from "./publication.mjs";
+import verifyReleasePublicationRegistries from "./publication/registries.mjs";
 
 export default async function checkReleasePublication({
   fs,
@@ -46,5 +46,5 @@ export default async function checkReleasePublication({
     sleep,
   };
   const plan = buildReleasePublicationPlan({ publication, publicationRuns, repo, tag, log });
-  return verifyReleasePublication(options, plan);
+  return verifyReleasePublicationRegistries(options, plan);
 }
