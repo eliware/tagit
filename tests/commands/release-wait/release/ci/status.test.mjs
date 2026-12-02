@@ -109,8 +109,9 @@ test("retries transient list inspection before finding the workflow", async () =
   expect(options.sleep).toHaveBeenCalled();
 });
 
-test("retries malformed run details before returning a valid run", async () => {
+test("fails immediately on malformed run details", async () => {
   let views = 0;
+  const sleep = jest.fn();
   const run = { databaseId: 8, createdAt: "2026-01-01", headSha: "abc", headBranch: "v1.0.0" };
   const details = {
     databaseId: 8,
@@ -124,12 +125,11 @@ test("retries malformed run details before returning a valid run", async () => {
     views += 1;
     callback(null, views === 1 ? "{bad details" : JSON.stringify(details), "");
   });
-  await expect(pollReleaseCi({ ...options, execFile, maxPolls: 2 })).resolves.toMatchObject({
-    databaseId: 8,
-    conclusion: "success",
-  });
-  expect(views).toBe(2);
-  expect(options.sleep).toHaveBeenCalled();
+  await expect(pollReleaseCi({ ...options, execFile, maxPolls: 2, sleep })).rejects.toThrow(
+    "malformed details JSON",
+  );
+  expect(views).toBe(1);
+  expect(sleep).not.toHaveBeenCalled();
 });
 
 test("waits through a pending detail until the next poll", async () => {

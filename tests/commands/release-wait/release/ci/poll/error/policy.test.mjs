@@ -9,12 +9,14 @@ test("rethrows malformed JSON immediately", async () => {
   );
 });
 
-test("retries malformed details JSON", async () => {
+test("fails malformed details JSON without retrying", async () => {
   const error = new SyntaxError("bad details");
   error.code = "ERR_RELEASE_CI_DETAILS_JSON";
   const sleep = jest.fn();
-  await expect(handleReleaseCiPollError(error, 0, 3, 10, sleep)).resolves.toBeUndefined();
-  expect(sleep).toHaveBeenCalledWith(10);
+  await expect(handleReleaseCiPollError(error, 0, 3, 10, sleep)).rejects.toThrow(
+    "malformed details JSON",
+  );
+  expect(sleep).not.toHaveBeenCalled();
 });
 
 test("sleeps for retryable errors and fails after the final attempt", async () => {
