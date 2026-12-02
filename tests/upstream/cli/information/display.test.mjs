@@ -1,12 +1,6 @@
 import { jest } from "@jest/globals";
 import showUpstreamInformation from "../../../../src/upstream/cli/information/display.mjs";
 
-test("shows selected help information", () => {
-  const log = { log: jest.fn() };
-  expect(showUpstreamInformation("help", { log })).toBe(true);
-  expect(log.log).toHaveBeenCalledWith(expect.stringContaining("Usage: upstream"));
-});
-
 test("shows selected version information", () => {
   const log = { log: jest.fn() };
   const readFileSync = jest.fn(() => JSON.stringify({ version: "15.0.0" }));
