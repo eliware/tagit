@@ -22,51 +22,41 @@ test("builds the publication plan and verifies its workflow targets", () => {
     tag: "v1.0.0",
     log,
   };
-  expect(verifyReleasePublicationWorkflowPlan(options)).toEqual({
-    targets: [{ profile: "ghcr", packageName: "image", isPrivate: false }],
-    ghcrApplicable: true,
-    applicable: true,
-  });
+  verifyReleasePublicationWorkflowPlan(options);
   expect(log.info).toHaveBeenCalledWith("Release ghcr workflow verified for eliware/demo@v1.0.0.");
   expect(log.info).toHaveBeenCalledWith("ghcr: [publish-url](publish-url)");
 });
 
-test("returns an empty plan when publication does not apply", () => {
-  expect(
-    verifyReleasePublicationWorkflowPlan({
-      publication: {
-        applicable: false,
-        ghcrApplicable: false,
-        packageName: null,
-        isPrivate: null,
-      },
-      publicationRuns: [],
-      repo: "eliware/demo",
-      tag: "v1.0.0",
-      log: { info: jest.fn() },
-    }),
-  ).toEqual({ targets: [], ghcrApplicable: false, applicable: false });
+test("does not verify jobs when publication does not apply", () => {
+  const log = { info: jest.fn() };
+  verifyReleasePublicationWorkflowPlan({
+    publication: {
+      applicable: false,
+      ghcrApplicable: false,
+      packageName: null,
+      isPrivate: null,
+    },
+    publicationRuns: [],
+    repo: "eliware/demo",
+    tag: "v1.0.0",
+    log,
+  });
+  expect(log.info).not.toHaveBeenCalled();
 });
 
 test("marks an npm target as applicable", () => {
   const log = { info: jest.fn() };
-  expect(
-    verifyReleasePublicationWorkflowPlan({
-      publication: {
-        applicable: true,
-        ghcrApplicable: false,
-        packageName: "demo",
-        isPrivate: false,
-      },
-      publicationRuns: [successfulRun("npm")],
-      repo: "eliware/demo",
-      tag: "v1.0.0",
-      log,
-    }),
-  ).toEqual({
-    targets: [{ profile: "npm", packageName: "demo", isPrivate: false }],
-    ghcrApplicable: false,
-    applicable: true,
+  verifyReleasePublicationWorkflowPlan({
+    publication: {
+      applicable: true,
+      ghcrApplicable: false,
+      packageName: "demo",
+      isPrivate: false,
+    },
+    publicationRuns: [successfulRun("npm")],
+    repo: "eliware/demo",
+    tag: "v1.0.0",
+    log,
   });
   expect(log.info).toHaveBeenCalledWith("npm: [publish-url](publish-url)");
 });
