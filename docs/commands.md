@@ -74,6 +74,8 @@ tagit release-wait
 
 This command checks the highest reachable three-part semantic release tag. It skips prerelease tags and tags with commits outside the current branch. Do not pass `--version`. Tagit checks CI for the exact commit that the tag identifies. It checks npm or GHCR publication only when both the matching `eliware.apply` profile and its workflow file exist.
 
+Tagit orders eligible release tags by semantic version components. Commit dates do not determine which tag it selects.
+
 If the exact-commit query returns no runs, Tagit searches recent runs for the same workflow. It accepts only a run for the target commit on `main` or the release tag.
 
 For npm, the profile is `npm-published` and the workflow is `.github/workflows/npm.yaml`. For GHCR, the profile is `ghcr-published` and the workflow is `.github/workflows/ghcr.yaml`. Tagit checks a registry only when its profile and workflow file exist.
