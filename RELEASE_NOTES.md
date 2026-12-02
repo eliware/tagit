@@ -5,6 +5,12 @@
 ### Fixed
 
 - When GitHub CLI returns no run for the exact release commit, Tagit lists recent runs for the matching workflow.
+- Abort an incomplete upstream merge after a failure when Git leaves a new merge state without unresolved files.
+- Classify operating system matrix jobs from configured runner values.
+- Reject invalid package names before npm publication verification.
+- Return the `v`-prefixed tag when release versions match.
+- Fail immediately when GitHub returns malformed release details.
+- Clarify the separate `upstream` executable in CLI help.
 
 ## 16.0.0 — 2026-12-02
 
