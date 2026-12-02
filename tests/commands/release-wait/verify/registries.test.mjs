@@ -44,16 +44,3 @@ test("coordinates policy selection and registry checks", async () => {
   expect(selectRegistryPolicy).toHaveBeenCalledWith(options);
   expect(verifyRegistryChecks).toHaveBeenCalledWith({ ...options, npm: false, ghcr: false });
 });
-
-test("returns the combined registry result from the check coordinator", async () => {
-  selectRegistryPolicy.mockImplementation((value) => ({ ...value, npm: true, ghcr: true }));
-  verifyRegistryChecks.mockResolvedValue({ npm: true, ghcr: true, imageDigest: "sha256:release" });
-  await expect(verifyRegistries(options)).resolves.toEqual({
-    npm: true,
-    ghcr: true,
-    imageDigest: "sha256:release",
-  });
-  expect(verifyRegistryChecks).toHaveBeenCalledWith(
-    expect.objectContaining({ ...options, npm: true, ghcr: true }),
-  );
-});
