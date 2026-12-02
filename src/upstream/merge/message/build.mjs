@@ -1,7 +1,7 @@
-import validateMergeMessage from "./validator.mjs";
+import enforceMergeMessagePolicy from "./policy.mjs";
 
 export default function mergeMessage(args) {
   const message = args.join(" ");
-  validateMergeMessage(message);
+  enforceMergeMessagePolicy(message);
   return message;
 }

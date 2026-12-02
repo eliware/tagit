@@ -1,7 +1,7 @@
-import validateMergeMessage from "./validator.mjs";
+import enforceMergeMessagePolicy from "./policy.mjs";
 
 export default function createDefaultMergeMessage(now) {
   const timestamp = (now ?? new Date()).toISOString().replace("T", " ").slice(0, 19);
-  validateMergeMessage(timestamp);
+  enforceMergeMessagePolicy(timestamp);
   return timestamp;
 }
