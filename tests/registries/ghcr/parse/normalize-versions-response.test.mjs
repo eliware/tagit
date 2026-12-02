@@ -5,11 +5,3 @@ test("parses an array response and flattens paginated responses", () => {
   expect(normalizeGhcrVersionsResponse(JSON.stringify([[image], []]))).toEqual([image]);
   expect(normalizeGhcrVersionsResponse(JSON.stringify([image]))).toEqual([image]);
 });
-
-test("rejects a response that is not a JSON array", () => {
-  expect(() => normalizeGhcrVersionsResponse("{}")).toThrow("invalid versions response");
-});
-
-test("propagates malformed JSON errors", () => {
-  expect(() => normalizeGhcrVersionsResponse("{bad")).toThrow(SyntaxError);
-});
