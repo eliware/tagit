@@ -15,7 +15,16 @@ test("dispatches help through the CLI boundary", async () => {
 test("reports command failures through the exit boundary", async () => {
   const exit = jest.fn();
   await expect(
-    runCliBoundary({ log: { error: jest.fn() }, exit }, ["unknown-command"]),
+    runCliBoundary(
+      {
+        log: { error: jest.fn() },
+        exit,
+        buildNotesReport: () => {
+          throw new Error("notes failed");
+        },
+      },
+      ["notes"],
+    ),
   ).rejects.toThrow();
   expect(exit).toHaveBeenCalledWith(1);
 });
