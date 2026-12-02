@@ -1,4 +1,4 @@
-import failureMessage from "../../../../output/errors/failure-message.mjs";
+import localTestCommandFailure from "./failure.mjs";
 import processCommand from "../../../local/process/command.mjs";
 import processOptions from "../../../local/process/options.mjs";
 
@@ -11,7 +11,7 @@ export default function runLocalTestCommand(execFileSync, check, timeoutMs) {
   } catch (error) {
     return {
       result: { passed: false },
-      failure: failureMessage("test", error, `${error.stdout ?? ""}\n${error.stderr ?? ""}`),
+      failure: localTestCommandFailure(error),
     };
   }
 }
