@@ -12,7 +12,10 @@ const { default: checkReleasePublication } =
 
 test("forwards polled publication runs and target data to verification", async () => {
   const fs = {};
-  const poll = jest.fn(async () => ({ databaseId: 8, jobs: [] }));
+  const poll = jest.fn(async () => ({
+    databaseId: 8,
+    jobs: [{ name: "publish", status: "completed", conclusion: "success" }],
+  }));
   const workflow = { workflowPath: ".github/workflows/npm.yaml", profile: "npm" };
   const publication = {
     applicable: true,
@@ -47,7 +50,20 @@ test("forwards polled publication runs and target data to verification", async (
   expect(verifyReleasePublication).toHaveBeenCalledWith(
     expect.objectContaining({
       publication,
-      publicationRuns: [{ ...workflow, run: { databaseId: 8, jobs: [] } }],
+      publicationRuns: [
+        {
+          ...workflow,
+          run: {
+            databaseId: 8,
+            jobs: [{ name: "publish", status: "completed", conclusion: "success" }],
+          },
+        },
+      ],
     }),
+    {
+      targets: [{ profile: "npm", packageName: "demo", isPrivate: false }],
+      ghcrApplicable: false,
+      applicable: true,
+    },
   );
 });

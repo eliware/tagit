@@ -1,3 +1,4 @@
+import buildReleasePublicationPlan from "./publication/plan.mjs";
 import verifyReleasePublication from "./publication.mjs";
 
 export default async function checkReleasePublication({
@@ -27,7 +28,7 @@ export default async function checkReleasePublication({
     });
     publicationRuns.push({ ...workflow, run });
   }
-  return verifyReleasePublication({
+  const options = {
     fs,
     execFile,
     log,
@@ -43,5 +44,7 @@ export default async function checkReleasePublication({
     pollMs,
     npmRetryMs,
     sleep,
-  });
+  };
+  const plan = buildReleasePublicationPlan({ publication, publicationRuns, repo, tag, log });
+  return verifyReleasePublication(options, plan);
 }

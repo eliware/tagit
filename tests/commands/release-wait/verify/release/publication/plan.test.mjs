@@ -6,7 +6,7 @@ jest.unstable_mockModule(
   () => ({ default: verifyReleasePublicationWorkflow }),
 );
 const { default: verifyReleasePublicationWorkflowPlan } =
-  await import("../../../../../../src/commands/release-wait/verify/release/publication/workflow-plan.mjs");
+  await import("../../../../../../src/commands/release-wait/verify/release/publication/plan.mjs");
 
 test("builds the publication plan and verifies its workflow targets", () => {
   const options = {
@@ -71,4 +71,26 @@ test("marks an npm target as applicable", () => {
     ghcrApplicable: false,
     applicable: true,
   });
+});
+
+test("rejects publication planning when a publish job does not pass", () => {
+  verifyReleasePublicationWorkflow.mockImplementationOnce(() => {
+    throw new Error("Release npm workflow lacks a passing publish job.");
+  });
+  expect(() =>
+    verifyReleasePublicationWorkflowPlan({
+      publication: {
+        applicable: true,
+        ghcrApplicable: false,
+        packageName: "demo",
+        isPrivate: false,
+      },
+      publicationRuns: [
+        { profile: "npm", run: { jobs: [{ name: "validate", conclusion: "success" }] } },
+      ],
+      repo: "eliware/demo",
+      tag: "v1.0.0",
+      log: { info: jest.fn() },
+    }),
+  ).toThrow("lacks a passing publish job");
 });
