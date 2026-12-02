@@ -11,7 +11,7 @@ test("requires Ubuntu and treats absent Windows as optional", () => {
   ).toMatchObject({ failed: false, ubuntu: true, windows: { passed: true, successful: false } });
 });
 
-test("requires present Windows jobs to pass and rejects failed jobs", () => {
+test("coordinates required platform and Windows policy results", () => {
   const result = evaluateJobPolicy(
     [
       { name: "build", labels: ["ubuntu-latest"], status: "completed", conclusion: "success" },
@@ -24,6 +24,9 @@ test("requires present Windows jobs to pass and rejects failed jobs", () => {
     ],
     success,
   );
-  expect(result.failed).toBe(true);
-  expect(result.windows.passed).toBe(false);
+  expect(result).toEqual({
+    failed: true,
+    ubuntu: true,
+    windows: { present: true, passed: false, successful: false },
+  });
 });
