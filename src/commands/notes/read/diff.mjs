@@ -1,4 +1,4 @@
-const OUTPUT_LIMIT = 12000;
+import recoverNotesDiff from "./buffer.mjs";
 
 export default function readNotesDiff(execFileSync, tag) {
   try {
@@ -18,10 +18,6 @@ export default function readNotesDiff(execFileSync, tag) {
       { encoding: "utf8", maxBuffer: 48000 },
     ).trim();
   } catch (error) {
-    if (error.code !== "ENOBUFS" || !error.stdout) throw error;
-    return error.stdout
-      .toString()
-      .trim()
-      .slice(0, OUTPUT_LIMIT + 1);
+    return recoverNotesDiff(error);
   }
 }

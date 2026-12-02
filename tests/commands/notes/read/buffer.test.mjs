@@ -1,0 +1,12 @@
+import recoverNotesDiff from "../../../../src/commands/notes/read/buffer.mjs";
+
+test("trims and limits partial diff output", () => {
+  const error = { code: "ENOBUFS", stdout: `  ${"x".repeat(12002)}  ` };
+  expect(recoverNotesDiff(error)).toBe("x".repeat(12001));
+});
+
+test("rethrows errors that do not include partial buffer output", () => {
+  const error = new Error("Git failed.");
+  expect(() => recoverNotesDiff(error)).toThrow(error);
+  expect(() => recoverNotesDiff({ code: "ENOBUFS" })).toThrow();
+});
