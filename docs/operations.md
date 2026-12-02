@@ -39,7 +39,7 @@ After the release command reports the run links, run:
 tagit release-wait
 ```
 
-Run `tagit release-wait` to check CI for the exact commit that the latest release tag identifies. It checks the npm or GHCR workflow only when the matching `eliware.apply` profile and workflow both exist. It also confirms registry visibility when publication applies. If no publication profile and matching workflow apply, release-wait ends after CI passes.
+Run `tagit release-wait` to check CI for the exact commit that the highest reachable release tag identifies. It checks the npm or GHCR workflow only when the matching `eliware.apply` profile and workflow both exist. It also confirms registry visibility when publication applies. If no publication profile and matching workflow apply, release-wait ends after CI passes.
 
 ## Understand command roles
 

@@ -72,7 +72,7 @@ Use `--dry-run` to check that the requested version matches `package.json`. A re
 tagit release-wait
 ```
 
-This command checks the latest semantic release tag. Do not pass `--version`. Tagit checks CI for the exact commit that the tag identifies. It checks npm or GHCR publication only when both the matching `eliware.apply` profile and its workflow file exist.
+This command checks the highest reachable three-part semantic release tag. It skips prerelease tags and tags with commits outside the current branch. Do not pass `--version`. Tagit checks CI for the exact commit that the tag identifies. It checks npm or GHCR publication only when both the matching `eliware.apply` profile and its workflow file exist.
 
 If the exact-commit query returns no runs, Tagit searches recent runs for the same workflow. It accepts only a run for the target commit on `main` or the release tag.
 
