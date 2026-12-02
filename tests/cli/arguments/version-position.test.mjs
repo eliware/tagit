@@ -8,6 +8,12 @@ test.each([
   expect(() => validateVersionPosition(argv, command)).not.toThrow();
 });
 
+test("removes a validated version value before positional validation", () => {
+  expect(
+    validateVersionPosition(["release", "--version", "1.2.3", "--dry-run"], "release"),
+  ).toEqual(["release", "--version", "--dry-run"]);
+});
+
 test.each([
   [["release", "--version"], "release", "value is required"],
   [["release", "--version", "--dry-run"], "release", "value is required"],

@@ -2,10 +2,15 @@ import validatePositionals from "../../../src/cli/arguments/positional-policy.mj
 
 test.each([
   [["release", "--dry-run"], "release"],
-  [["release", "--version", "1.2.3"], "release"],
   [["--version"], null],
 ])("accepts supported positional arguments %j", (argv, command) => {
   expect(() => validatePositionals(argv, command)).not.toThrow();
+});
+
+test("rejects values that another option policy did not remove", () => {
+  expect(() => validatePositionals(["release", "--version", "1.2.3"], "release")).toThrow(
+    "Unexpected positional",
+  );
 });
 
 test("rejects unsupported positional arguments", () => {

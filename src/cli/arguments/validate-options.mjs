@@ -8,8 +8,8 @@ import validateHelpVersionPolicy from "./help-version-policy.mjs";
 export default function validateOptions(argv, command) {
   validateAllowedOptions(argv);
   validateHelpVersionPolicy(argv);
-  validateVersionPosition(argv, command);
-  validatePositionals(argv, command);
+  const argvWithoutVersionValue = validateVersionPosition(argv, command);
+  validatePositionals(argvWithoutVersionValue, command);
   validateOptionDuplicates(argv);
   validateCommandPolicy(argv, command);
 }

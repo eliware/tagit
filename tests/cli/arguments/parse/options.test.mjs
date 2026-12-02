@@ -12,6 +12,12 @@ test("parses supported command and version results", () => {
   expect(parseOptions([])).toMatchObject({ command: undefined, versionQuery: false });
 });
 
+test("rejects extra positionals after a version value", () => {
+  expect(() => parseOptions(["release", "--version", "1.2.3", "extra"])).toThrow(
+    "Unexpected positional",
+  );
+});
+
 test.each([
   ["preflight", "--ignore-100x4"],
   ["preflight", "--ignore-monolith-limits"],
