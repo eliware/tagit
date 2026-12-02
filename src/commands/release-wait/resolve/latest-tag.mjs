@@ -1,5 +1,4 @@
-import isReleaseVersion from "../../../versioning/is-release-version.mjs";
-import compareVersions from "./version-order.mjs";
+import selectLatestReleaseTag from "./select-latest-tag.mjs";
 import verifyReleaseTagStability from "./tag-stability.mjs";
 
 export default function resolveLatestReleaseTag(execFileSync) {
@@ -8,12 +7,7 @@ export default function resolveLatestReleaseTag(execFileSync) {
     .split(/\r?\n/)
     .map((tag) => tag.trim())
     .filter(Boolean);
-  const releaseTags = tags.filter((candidate) => isReleaseVersion(candidate.replace(/^v/, "")));
-  const tag = releaseTags.reduce((latest, candidate) => {
-    if (!latest) return candidate;
-    return compareVersions(candidate, latest) > 0 ? candidate : latest;
-  }, null);
-  if (!tag) throw new Error(`Latest tag is not a semantic release tag: ${tags[0] ?? "none"}`);
+  const tag = selectLatestReleaseTag(tags);
   const version = tag.replace(/^v/, "");
   const tagRef = `refs/tags/${tag}`;
   const tagObject = execFileSync("git", ["rev-parse", tagRef]).toString().trim();
