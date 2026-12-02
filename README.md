@@ -54,18 +54,11 @@ upstream [--dry-run] [merge-message...]
 
 ## Development
 
-Read [AGENTS.md](AGENTS.md), the [user guide index](docs/README.md), and the [specifications index](specs/README.md).
+Read [AGENTS.md](AGENTS.md) for development and test commands. Read the [user guide index](docs/README.md) and [specifications index](specs/README.md) for project details.
 
 ## Testing
 
-Run `npm test` for aggregate validation.
-
-Run `npm run lint` for lint checks.
-Run `npm run audit` for dependency checks.
-Run `npm run format` to format files.
-Run `npm run format:check` to check formatting.
-Run `npm run pack` to check the package contents.
-Run `npm run typecheck` to check JavaScript imports.
+Follow [AGENTS.md](AGENTS.md) for test commands and development checks.
 
 ## Troubleshooting
 

@@ -8,6 +8,8 @@ Run `gh auth status` to check GitHub CLI access. Authenticate `gh` with access t
 
 Push the exact commit before you run `tagit preflight`. Wait for its Ubuntu CI job to pass. Tagit checks results for the exact commit.
 
+When an exact-SHA query returns no run, Tagit checks recent workflow runs and accepts only runs with the target commit SHA.
+
 Run preflight from a clean worktree on `main`. Commit or remove intended changes before you retry. Each Windows CI job must pass when the workflow defines one.
 
 If CI has not finished, wait for the exact commit run to pass. Then run `tagit preflight` again.
