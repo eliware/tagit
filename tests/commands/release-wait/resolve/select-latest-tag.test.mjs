@@ -31,3 +31,10 @@ test("compares large semantic version components without number precision loss",
     "v9007199254740993.0.0",
   );
 });
+
+test.each([[["1.10.3", "v1.10.3"]], [["v1.10.3", "1.10.3"]]])(
+  "prefers the canonical v-prefixed tag when versions tie",
+  (tags) => {
+    expect(selectLatestReleaseTag(tags)).toBe("v1.10.3");
+  },
+);
