@@ -2,11 +2,16 @@ import { jest } from "@jest/globals";
 import executeUpstreamMerge from "../../../src/upstream/merge/execute.mjs";
 
 test("fetches, merges, and pushes the upstream branch", () => {
-  const exec = jest.fn((_command, args) => (args[0] === "symbolic-ref" ? "upstream/main\n" : ""));
+  const exec = jest.fn((_command, args) => {
+    if (args[0] === "symbolic-ref") return "upstream/main\n";
+    if (args.at(-1) === "MERGE_HEAD") throw new Error("merge has not started");
+    return "";
+  });
   expect(executeUpstreamMerge(exec, "release sync", { log: jest.fn() })).toBe(true);
   expect(exec.mock.calls.map(([, args]) => args[0])).toEqual([
     "fetch",
     "symbolic-ref",
+    "rev-parse",
     "merge",
     "push",
   ]);
@@ -18,6 +23,7 @@ test("fetches, merges, and pushes the upstream branch", () => {
 test("reports merge conflicts and does not push", () => {
   const exec = jest.fn((_command, args) => {
     if (args[0] === "symbolic-ref") return "upstream/main\n";
+    if (args.at(-1) === "MERGE_HEAD") throw new Error("merge has not started");
     if (args[0] === "merge") throw new Error("conflict");
     if (args[0] === "diff") return "conflicted.txt\n";
     return "";
