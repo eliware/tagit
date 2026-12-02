@@ -1,5 +1,11 @@
 # Release Notes
 
+## 16.0.0 — 2026-12-02
+
+### Changed
+
+- Upgrade @eliware/common and @eliware/test to 16.0.0.
+
 ## 15.2.3 — 2026-11-28
 
 ### Changed
