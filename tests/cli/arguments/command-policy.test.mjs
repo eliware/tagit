@@ -12,3 +12,13 @@ test.each([
 test("accepts a release command with an exact version", () => {
   expect(() => validateCommandPolicy(["release", "--version", "1.2.3"], "release")).not.toThrow();
 });
+
+test("accepts commands that do not require a release version", () => {
+  expect(() => validateCommandPolicy(["notes"], "notes")).not.toThrow();
+});
+
+test("rejects a release option without a version value", () => {
+  expect(() => validateCommandPolicy(["release", "--version", "--dry-run"], "release")).toThrow(
+    "required",
+  );
+});

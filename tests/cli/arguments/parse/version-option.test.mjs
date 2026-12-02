@@ -5,12 +5,8 @@ test("reads and validates a release version", () => {
   expect(parseVersionOption([])).toBeNull();
 });
 
-test("rejects malformed or missing required versions", () => {
+test("rejects malformed versions", () => {
   expect(() => parseVersionOption(["--version", "x"])).toThrow("Invalid release version");
-  expect(() => parseVersionOption([], { required: true })).toThrow("required");
-  expect(() => parseVersionOption(["--version", "--dry-run"], { required: true })).toThrow(
-    "required",
-  );
 });
 
 test("returns null for missing or option-like optional versions", () => {
