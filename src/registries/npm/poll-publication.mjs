@@ -1,12 +1,5 @@
 import execFileCommand from "../../process/async/exec-file-command.mjs";
-import reportNpmViewAttempt from "./error/view/report-attempt.mjs";
-import evaluateNpmViewAttempt from "./error/view/result/attempt.mjs";
-
-function reportAttempt(log, status, attempt) {
-  const { result, available } = evaluateNpmViewAttempt(attempt);
-  reportNpmViewAttempt(log, status, result);
-  return available;
-}
+import reportNpmPublicationAttempt from "./poll/report-attempt.mjs";
 
 export default async function checkNpmPublicationAttempt(
   execFile,
@@ -17,8 +10,8 @@ export default async function checkNpmPublicationAttempt(
   const status = `npm view ${packageName}@${version} (${attempt + 1}/${retries})`;
   try {
     const output = await execFileCommand(execFile, executable, args, options);
-    return reportAttempt(log, status, { output, version });
+    return reportNpmPublicationAttempt(log, status, { output, version });
   } catch (error) {
-    return reportAttempt(log, status, { error });
+    return reportNpmPublicationAttempt(log, status, { error });
   }
 }
