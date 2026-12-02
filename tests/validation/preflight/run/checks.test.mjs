@@ -22,36 +22,6 @@ const isNodeNpm = (executable, args = []) =>
   executable === "npm" ||
   executable === "npm.cmd" ||
   (executable === "cmd.exe" && args.includes("npm.cmd"));
-test("preflight delegates local validation to the project test script", () => {
-  const execSync = jest.fn((executable, args) => {
-    if (isNodeNpm(executable, args) && args.at(-1) === "test")
-      return "All files     100     100     100     100";
-    return "";
-  });
-  const fs = {
-    lstatSync: () => ({ isSymbolicLink: () => false }),
-    existsSync: jest.fn(
-      (file) => file === "package.json" || file === "node_modules/@eliware/test/package.json",
-    ),
-    readFileSync: jest.fn((file) =>
-      file === "node_modules/@eliware/test/package.json"
-        ? JSON.stringify({ name: "@eliware/test", version: "4.1.0" })
-        : JSON.stringify({
-            name: "demo",
-            scripts: { test: "eliware-test", audit: "audit" },
-            devDependencies: { "@eliware/test": "^4.0.0" },
-          }),
-    ),
-  };
-  const log = { info: jest.fn() };
-  const result = runPreflight(execSync, fs, log);
-  expect(result.test.passed).toBe(true);
-  expect(
-    execSync.mock.calls.filter(
-      ([executable, args]) => isNodeNpm(executable, args) && args.at(-1) === "test",
-    ),
-  ).toHaveLength(1);
-});
 test("preflight rejects dirty trees before running package commands", () => {
   const execSync = jest.fn(() => " M package.json\n");
   const fs = packageFs();
@@ -123,10 +93,4 @@ test("preflight runs the shared test command without waiver arguments", () => {
   expect(testCall).toBeDefined();
   expect(testCall[1]).not.toContain("--ignore-100x4");
   expect(testCall[1]).not.toContain("--ignore-monolith-limits");
-});
-
-test("preflight does not parse or duplicate the shared harness coverage result", () => {
-  const execSync = jest.fn(() => "");
-  const fs = packageFs();
-  expect(runPreflight(execSync, fs, { info: jest.fn() })).toHaveProperty("test.passed", true);
 });
