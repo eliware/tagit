@@ -34,3 +34,15 @@ test("allows a private npm target without a package name", () => {
     workflow: { workflowPath: ".github/workflows/npm.yaml", profile: "npm" },
   });
 });
+
+test("returns no npm workflow when the workflow file is absent", () => {
+  expect(
+    readNpmPublicationTarget(
+      { existsSync: () => false },
+      {
+        name: "demo",
+        eliware: { apply: ["npm-published"] },
+      },
+    ),
+  ).toEqual({ applicable: false, packageName: null, workflow: null });
+});
