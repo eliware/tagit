@@ -1,5 +1,11 @@
 # Release Notes
 
+## 16.0.1 — 2026-12-02
+
+### Fixed
+
+- When GitHub CLI returns no run for the exact release commit, Tagit lists recent runs for the matching workflow.
+
 ## 16.0.0 — 2026-12-02
 
 ### Changed
