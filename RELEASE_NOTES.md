@@ -2,15 +2,20 @@
 
 ## 16.0.1 — 2026-12-02
 
+### Changed
+
+- Refactor CLI argument handling, CI platform policy, release polling, publication checks, upstream merges, and local test failure reporting.
+- Clarify command help and guides for release versions, dry runs, current-branch pushes, and the standalone `upstream` executable.
+- Exclude `package-lock.json`, coverage, `node_modules`, and Jest result files from the `tagit notes` file list and diff.
+
 ### Fixed
 
-- When GitHub CLI returns no run for the exact release commit, Tagit lists recent runs for the matching workflow.
-- Abort an incomplete upstream merge after a failure when Git leaves a new merge state without unresolved files.
+- Use recent workflow runs when GitHub CLI returns no result for an exact release commit.
+- Abort a new incomplete upstream merge when a merge fails without unresolved files.
 - Classify operating system matrix jobs from configured runner values.
-- Reject invalid package names before npm publication verification.
-- Return the `v`-prefixed tag when release versions match.
-- Fail immediately when GitHub returns malformed release details.
-- Clarify the separate `upstream` executable in CLI help.
+- Reject invalid npm package names before publication verification.
+- Prefer the `v`-prefixed tag when release tags have the same version.
+- Stop release verification immediately when GitHub returns malformed JSON.
 
 ## 16.0.0 — 2026-12-02
 

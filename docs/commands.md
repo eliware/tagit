@@ -28,7 +28,7 @@ Read the [CLI reference](cli-reference.md) for help, version, option, error, and
 tagit notes
 ```
 
-This read-only command reports commits, changed files, and a short diff between the latest Git tag and the current commit. Read the full diff before you write release notes. The command does not suggest a version or change files. It requires at least one Git tag.
+This read-only command reports commits, changed files, and a short diff between the latest Git tag and the current commit. The file list and diff omit `package-lock.json`, coverage, `node_modules`, and Jest result files. Read the full diff before you write release notes. The command does not suggest a version or change files. It requires at least one Git tag.
 
 ## Check release readiness
 
