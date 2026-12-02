@@ -4,11 +4,15 @@
 
 ### Changed
 
-- Upgrade @eliware/common and @eliware/test to 16.0.0.
+- Upgrade `@eliware/common` and `@eliware/test` to 16.0.0.
+- Refactor CLI parsing, release checks, local test validation, workflow label handling, npm errors, and upstream merge planning.
+- Document the exact-commit CI lookup fallback and streamline README development guidance.
+- Add upstream merge-message limits to the main CLI help.
 
 ### Fixed
 
 - Find CI runs for the exact commit when GitHub CLI's commit filter returns no results.
+- Preserve embedded quotes in workflow job names when matching runner labels to GitHub jobs.
 
 ## 15.2.3 — 2026-11-28
 
