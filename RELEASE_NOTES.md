@@ -6,6 +6,10 @@
 
 - Upgrade @eliware/common and @eliware/test to 16.0.0.
 
+### Fixed
+
+- Find CI runs for the exact commit when GitHub CLI's commit filter returns no results.
+
 ## 15.2.3 — 2026-11-28
 
 ### Changed
