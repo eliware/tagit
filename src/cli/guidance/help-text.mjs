@@ -14,7 +14,7 @@ export default function helpText() {
     "  release --version X.Y.Z  Run the DevOps release workflow.",
     "  release-wait              Check the release after it starts.",
     "",
-    "Standalone command:",
+    "Standalone executable:",
     "  upstream [--dry-run] [merge-message...]",
     "                            Limit merge messages to 500 characters.",
     "                            Do not use control characters.",
@@ -29,6 +29,6 @@ export default function helpText() {
     "      --dry-run             For push, skip push and CI lookup.",
     "                            For release, check version data without preflight.",
     "                            Skip preflight, commit, tag, push, and publication.",
-    "                            For upstream, show the merge plan without changes.",
+    "                            The upstream executable shows the merge plan without changes.",
   ].join("\n");
 }

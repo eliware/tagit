@@ -8,7 +8,7 @@ Run `tagit --help` or `tagit -h` to show command help. Run `tagit --version` or 
 
 ## Option rules
 
-Put the command before its options. Use `--dry-run` only with `push`, `release`, or `upstream`.
+Put the command before its options. Use `--dry-run` with `push` or `release` in the `tagit` command. Use it with the separate `upstream` executable to preview a merge plan.
 
 The `release` command requires `--version X.Y.Z`, which must match `package.json`. The version query accepts no value. `release-wait` always uses the latest semantic release tag.
 
