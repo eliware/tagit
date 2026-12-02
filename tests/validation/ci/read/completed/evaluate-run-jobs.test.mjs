@@ -1,4 +1,5 @@
 import evaluateCompletedRunJobs from "../../../../../src/validation/ci/read/completed/evaluate-run-jobs.mjs";
+import parseWorkflowRunnerLabels from "../../../../../src/github/runs/runner/workflow/label/reader.mjs";
 
 test("evaluates runner metadata without changing the input job records", () => {
   const data = {
@@ -27,4 +28,35 @@ test("uses empty runner metadata when no labels exist", () => {
       10,
     ),
   ).toMatchObject({ ubuntu: false, windows: { passed: true, successful: false } });
+});
+
+test("classifies expanded jobs from an operating system matrix", () => {
+  const runnerLabelsByJobName = parseWorkflowRunnerLabels(
+    [
+      "jobs:",
+      "  verify:",
+      "    strategy:",
+      "      matrix:",
+      "        os:",
+      "          - ubuntu-latest",
+      "          - windows-latest",
+      "    runs-on: ${{ matrix.os }}",
+    ].join("\n"),
+  );
+  expect(
+    evaluateCompletedRunJobs(
+      {
+        jobs: [
+          { name: "verify (ubuntu-latest)", status: "completed", conclusion: "success" },
+          { name: "verify (windows-latest)", status: "completed", conclusion: "success" },
+        ],
+      },
+      10,
+      runnerLabelsByJobName,
+    ),
+  ).toMatchObject({
+    failed: false,
+    ubuntu: true,
+    windows: { present: true, passed: true, successful: true },
+  });
 });
