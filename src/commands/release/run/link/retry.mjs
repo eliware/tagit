@@ -1,3 +1,5 @@
+import waitForRetry from "../../../../process/timing/retry.mjs";
+
 export default async function retryReleaseLinks({
   items,
   keyForItem,
@@ -28,7 +30,7 @@ export default async function retryReleaseLinks({
       }
     }
 
-    if (pending.size && attempt + 1 < maxPolls) await sleep(pollMs);
+    if (pending.size) await waitForRetry(attempt, maxPolls, pollMs, sleep);
   }
 
   return { found, missing: [...pending.values()] };

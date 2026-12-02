@@ -1,6 +1,7 @@
 import runReleaseCiPollAttempt from "./run-attempt.mjs";
 import recoverReleaseCiPollError from "./error/recovery.mjs";
 import isCompleteReleaseCiPollResult from "./result.mjs";
+import waitForRetry from "../../../../../process/timing/retry.mjs";
 
 export default async function runReleaseCiPollLoop({
   execFile,
@@ -34,7 +35,7 @@ export default async function runReleaseCiPollLoop({
       if (!shouldRetry) throw error;
       continue;
     }
-    if (poll + 1 < maxPolls) await sleep(pollMs);
+    await waitForRetry(poll, maxPolls, pollMs, sleep);
   }
   throw new Error(`Release ${workflowLabel} did not complete for ${repo}@${tag} (${headSha})`);
 }
