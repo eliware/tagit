@@ -1,5 +1,6 @@
 import dispatchUpstreamInformation from "./information/dispatch.mjs";
 import handleCliError from "../../cli/application/handle-cli-error.mjs";
+import formatUpstreamCliError from "./format-error.mjs";
 
 export default function runUpstreamCli(
   args,
@@ -12,7 +13,7 @@ export default function runUpstreamCli(
     handleCliError(error, {
       log,
       exit,
-      format: (value) => value?.message ?? String(value),
+      format: formatUpstreamCliError,
     });
   }
 }

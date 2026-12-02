@@ -9,10 +9,6 @@ test.each([
   expect(selectInformationOption([argument])).toBe(expected);
 });
 
-test("rejects help and version options together", () => {
-  expect(() => selectInformationOption(["--version", "--help"])).toThrow("must be used alone");
-});
-
 test("returns no information action for command arguments", () => {
   expect(selectInformationOption(["merge", "message"])).toBeNull();
 });

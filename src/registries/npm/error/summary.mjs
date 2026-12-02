@@ -1,6 +1,6 @@
 import classifyNpmError from "./classification.mjs";
-import classifyNpmErrorSummary from "./summary/classify.mjs";
+import formatNpmErrorSummary from "./summary/format.mjs";
 
 export default function npmErrorSummary(error) {
-  return classifyNpmErrorSummary(classifyNpmError(error));
+  return formatNpmErrorSummary(classifyNpmError(error));
 }
