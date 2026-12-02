@@ -1,6 +1,6 @@
 import readPublicationTarget from "../release-wait/read/publication-target.mjs";
 import findReleaseRunLinks from "./find-run-links.mjs";
-import buildReleaseRunLinkWorkflows from "./run/link-workflows.mjs";
+import buildReleaseRunLinkWorkflows from "./run/link/workflows.mjs";
 import resolveReleaseContext from "../release-wait/resolve/release-context.mjs";
 
 export default async function reportReleaseRunLinks({

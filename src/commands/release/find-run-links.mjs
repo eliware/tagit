@@ -1,5 +1,6 @@
 import readReleaseCiCandidate from "../release-wait/read/release-ci/candidate.mjs";
 import sleepDefault from "../../process/timing/sleep.mjs";
+import retryReleaseLinks from "./run/link/retry.mjs";
 
 export default async function findReleaseRunLinks({
   execFile,
@@ -11,39 +12,18 @@ export default async function findReleaseRunLinks({
   pollMs = 1000,
   maxPolls = 30,
 }) {
-  const pending = new Map(
-    workflows.map((workflow) => [`${workflow.workflowPath}:${workflow.branch}`, workflow]),
-  );
-  const found = [];
-
-  for (let attempt = 0; attempt < maxPolls && pending.size; attempt += 1) {
-    const results = await Promise.all(
-      [...pending.entries()].map(async ([key, workflow]) => {
-        try {
-          const candidate = await readReleaseCiCandidate(
-            execFile,
-            repo,
-            headSha,
-            tag,
-            workflow.workflowPath,
-            workflow.branch,
-          );
-          return { key, workflow, candidate };
-        } catch (error) {
-          return { key, workflow, error };
-        }
-      }),
-    );
-
-    for (const result of results) {
-      if (result.candidate?.url) {
-        found.push({ workflow: result.workflow, run: result.candidate });
-        pending.delete(result.key);
-      }
-    }
-
-    if (pending.size && attempt + 1 < maxPolls) await sleep(pollMs);
-  }
-
-  return { found, missing: [...pending.values()] };
+  const result = await retryReleaseLinks({
+    items: workflows,
+    keyForItem: (workflow) => `${workflow.workflowPath}:${workflow.branch}`,
+    read: (workflow) =>
+      readReleaseCiCandidate(execFile, repo, headSha, tag, workflow.workflowPath, workflow.branch),
+    isFound: (candidate) => Boolean(candidate?.url),
+    sleep,
+    pollMs,
+    maxPolls,
+  });
+  return {
+    found: result.found.map(({ item, value }) => ({ workflow: item, run: value })),
+    missing: result.missing,
+  };
 }

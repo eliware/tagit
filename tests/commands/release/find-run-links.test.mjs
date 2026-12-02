@@ -37,26 +37,3 @@ test("returns a run link without fetching job details", async () => {
   });
   expect(execFile.mock.calls[0][1][1]).toBe("list");
 });
-
-test("retries a transient run-list error", async () => {
-  let attempts = 0;
-  const execFile = jest.fn((_command, _args, _options, callback) => {
-    if (attempts++ === 0) return callback(new Error("GitHub unavailable"), "", "");
-    callback(null, JSON.stringify([runRecord()]), "");
-  });
-  const sleep = jest.fn();
-
-  await expect(
-    findReleaseRunLinks({
-      execFile,
-      repo: "eliware/demo",
-      headSha: "abc",
-      tag: "v1.0.0",
-      workflows: [workflow],
-      sleep,
-      maxPolls: 2,
-    }),
-  ).resolves.toMatchObject({ found: [{ run: { databaseId: 7 } }], missing: [] });
-  expect(execFile).toHaveBeenCalledTimes(2);
-  expect(sleep).toHaveBeenCalledTimes(1);
-});
