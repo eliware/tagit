@@ -5,6 +5,11 @@ test.each(["demo", "@eliware/demo", "demo_1", "demo.name"])(
   (name) => expect(readNpmPublicationName({ name, private: false })).toBe(name),
 );
 
+test.each(["@eliware/.private", "@eliware/_private"])(
+  "accepts a scoped npm name that begins with %s",
+  (name) => expect(readNpmPublicationName({ name, private: false })).toBe(name),
+);
+
 test("allows a missing package name for a private package", () => {
   expect(readNpmPublicationName({ private: true })).toBeNull();
 });
@@ -13,6 +18,15 @@ test("requires a name for a public package", () => {
   expect(() => readNpmPublicationName({ private: false })).toThrow("must declare a name");
 });
 
-test.each(["not valid", "@/bad"])("rejects the invalid npm publication name %s", (name) =>
+test.each([
+  "not valid",
+  "@/bad",
+  "@_eliware/demo",
+  "@.eliware/demo",
+  "Demo",
+  "_demo",
+  ".demo",
+  "@eliware/" + "a".repeat(207),
+])("rejects the invalid npm publication name %s", (name) =>
   expect(() => readNpmPublicationName({ name, private: false })).toThrow("invalid for publication"),
 );
