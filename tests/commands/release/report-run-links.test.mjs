@@ -61,9 +61,13 @@ test("reports main CI and tag workflow links from run-list records", async () =>
 
 test("retries only the workflow whose run link is not listed yet", async () => {
   let tagQueries = 0;
+  let tagFallbackQueries = 0;
   const execFile = jest.fn((_command, args, _options, callback) => {
     const branch = args[args.indexOf("--branch") + 1];
-    if (branch !== "main" && tagQueries++ === 0) return callback(null, "[]", "");
+    if (branch !== "main" && args.includes("--commit") && tagQueries++ === 0)
+      return callback(null, "[]", "");
+    if (branch !== "main" && !args.includes("--commit") && tagFallbackQueries++ === 0)
+      return callback(null, "[]", "");
     callback(null, JSON.stringify([runRecord(branch === "main" ? 100 : 200, branch)]), "");
   });
   const deps = dependencies(execFile);
@@ -77,7 +81,7 @@ test("retries only the workflow whose run link is not listed yet", async () => {
     missing: [],
   });
 
-  expect(execFile).toHaveBeenCalledTimes(3);
+  expect(execFile).toHaveBeenCalledTimes(4);
   expect(deps.sleep).toHaveBeenCalledTimes(1);
 });
 

@@ -22,6 +22,45 @@ test("reads and selects the release workflow candidate", async () => {
   expect(execFile.mock.calls[0][1]).not.toContain("--branch");
 });
 
+test("falls back to workflow runs and still requires the exact SHA and release branch", async () => {
+  const eligibleRun = {
+    databaseId: 9,
+    createdAt: "2026-01-02",
+    headSha: "abc",
+    headBranch: "refs/tags/v1.0.0",
+  };
+  const execFile = jest
+    .fn()
+    .mockImplementationOnce((_command, _args, _options, callback) => callback(null, "[]", ""))
+    .mockImplementationOnce((_command, _args, _options, callback) =>
+      callback(
+        null,
+        JSON.stringify([
+          { ...eligibleRun, databaseId: 7, headSha: "other" },
+          { ...eligibleRun, databaseId: 8, headBranch: "feature" },
+          eligibleRun,
+        ]),
+        "",
+      ),
+    );
+  await expect(
+    readReleaseCiCandidate(execFile, "eliware/demo", "abc", "v1.0.0"),
+  ).resolves.toMatchObject({ databaseId: 9 });
+  expect(execFile).toHaveBeenCalledTimes(2);
+  expect(execFile.mock.calls[1][1]).toEqual([
+    "run",
+    "list",
+    "--repo",
+    "eliware/demo",
+    "--workflow",
+    ".github/workflows/ci.yaml",
+    "--limit",
+    "1000",
+    "--json",
+    "databaseId,createdAt,headSha,headBranch,url",
+  ]);
+});
+
 test("filters the candidate list by branch when requested", async () => {
   const execFile = jest.fn((_command, _args, _options, callback) =>
     callback(

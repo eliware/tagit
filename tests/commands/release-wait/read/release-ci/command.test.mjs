@@ -50,6 +50,53 @@ test("filters run links by branch when requested", () => {
   ]);
 });
 
+test("builds a workflow-scoped fallback query without a commit filter", () => {
+  expect(
+    buildReleaseCiArgs("eliware/demo", {
+      action: "fallback",
+      headSha: "abc",
+      tag: "v1.0.0",
+      workflowPath: ".github/workflows/ci.yaml",
+    }),
+  ).toEqual([
+    "run",
+    "list",
+    "--repo",
+    "eliware/demo",
+    "--workflow",
+    ".github/workflows/ci.yaml",
+    "--limit",
+    "1000",
+    "--json",
+    "databaseId,createdAt,headSha,headBranch,url",
+  ]);
+});
+
+test("keeps a requested branch filter in the fallback query", () => {
+  expect(
+    buildReleaseCiArgs("eliware/demo", {
+      action: "fallback",
+      branch: "main",
+      headSha: "abc",
+      tag: "v1.0.0",
+      workflowPath: ".github/workflows/ci.yaml",
+    }),
+  ).toEqual([
+    "run",
+    "list",
+    "--repo",
+    "eliware/demo",
+    "--workflow",
+    ".github/workflows/ci.yaml",
+    "--branch",
+    "main",
+    "--limit",
+    "1000",
+    "--json",
+    "databaseId,createdAt,headSha,headBranch,url",
+  ]);
+});
+
 test("builds arguments to read release CI details", () => {
   expect(buildReleaseCiArgs("eliware/demo", { action: "view", databaseId: 7 })).toEqual([
     "run",

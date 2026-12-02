@@ -10,6 +10,8 @@ Push the exact commit before you run `tagit preflight`. Wait for its Ubuntu CI j
 
 When an exact-SHA query returns no run, Tagit checks recent workflow runs and accepts only runs with the target commit SHA.
 
+For `release-wait`, Tagit also requires the run branch to be `main` or the release tag.
+
 Run preflight from a clean worktree on `main`. Commit or remove intended changes before you retry. Each Windows CI job must pass when the workflow defines one.
 
 If CI has not finished, wait for the exact commit run to pass. Then run `tagit preflight` again.

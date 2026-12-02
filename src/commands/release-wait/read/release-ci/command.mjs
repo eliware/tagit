@@ -12,21 +12,16 @@ export default function buildReleaseCiArgs(
       "--json",
       "databaseId,status,conclusion,headSha,jobs,url",
     ];
-  const args = [
-    "run",
-    "list",
-    "--repo",
-    repo,
-    "--commit",
-    headSha,
-    "--workflow",
-    workflowPath,
+  const fallback = action === "fallback";
+  const args = ["run", "list", "--repo", repo];
+  if (!fallback) args.push("--commit", headSha);
+  args.push("--workflow", workflowPath);
+  if (branch) args.push("--branch", branch);
+  args.push(
     "--limit",
-    "100",
+    fallback ? "1000" : "100",
     "--json",
     "databaseId,createdAt,headSha,headBranch,url",
-  ];
-  if (!branch) return args;
-  args.splice(8, 0, "--branch", branch);
+  );
   return args;
 }
