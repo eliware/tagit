@@ -4,11 +4,18 @@ import selectExactHeadEvidence from "./head/evidence.mjs";
 import retryExactHeadCi from "./head/retry.mjs";
 import createCiVerificationFailure from "../result-policy.mjs";
 import readRepositoryName from "../../../../repository/repository-name/read-repository-name.mjs";
+import waitSyncDefault from "../../../../process/timing/wait-sync.mjs";
 
 export default function verifyLatestCi(
   execFileSync,
   log,
-  { headSha, repository = null, waitForCompletion = true, runnerLabelsByJobName = {} } = {},
+  {
+    headSha,
+    repository = null,
+    waitForCompletion = true,
+    runnerLabelsByJobName = {},
+    waitSync = waitSyncDefault,
+  } = {},
   pollAttempt = 0,
   selectedRun = null,
 ) {
@@ -23,12 +30,14 @@ export default function verifyLatestCi(
       execFileSync,
       log,
       pending,
+      runMissing: runs.length === 0,
       repoArg,
       attempt: pollAttempt,
       waitForCompletion,
       headSha,
       repository: repo,
       runnerLabelsByJobName,
+      waitSync,
     },
     verifyLatestCi,
   );

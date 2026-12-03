@@ -30,6 +30,8 @@ For the `@eliware/test` repository, do not add itself as a development dependenc
 
 Preflight requires a clean worktree on the `main` branch. It runs the local `npm test` command and checks GitHub Actions for the exact current commit. Ubuntu CI must pass. Each Windows job must pass when the CI workflow defines one. Tagit reads runner labels from the CI workflow. A missing Windows job does not stop preflight.
 
+If GitHub Actions has not listed a run, Tagit checks again every 10 seconds for 60 seconds.
+
 Run `npm test` before you run preflight to see local convention or test failures. Read the output and fix each blocker before you continue.
 
 Run preflight after CI passes on the commit that you plan to release. If the commit changes, wait for CI on the new commit and run preflight again.

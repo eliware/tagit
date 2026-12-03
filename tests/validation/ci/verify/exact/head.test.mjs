@@ -66,6 +66,33 @@ test("polls an in-progress exact-head run and rechecks it", () => {
   ).toMatchObject({ runId: 2 });
 });
 
+test("retries exact-head lookup when both run-list queries return no run", () => {
+  let listCalls = 0;
+  const waitSync = jest.fn();
+  const exec = jest.fn((command, args) => {
+    if (args[0] === "remote") return "https://github.com/eliware/demo.git";
+    if (args[0] === "api")
+      return JSON.stringify({
+        jobs: [{ id: 10, name: "ubuntu-latest", labels: ["ubuntu-latest"] }],
+      });
+    if (args[1] === "list") {
+      listCalls += 1;
+      return listCalls < 3 ? "[]" : successfulRun(5);
+    }
+    return successfulDetails();
+  });
+
+  expect(
+    verifyLatestCi(exec, log, {
+      headSha: "abc",
+      runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
+      waitSync,
+    }),
+  ).toMatchObject({ runId: 5, ubuntu: true });
+  expect(waitSync).toHaveBeenCalledWith(10000);
+  expect(listCalls).toBe(3);
+});
+
 test("does not poll an in-progress run when completion waiting is disabled", () => {
   const exec = jest.fn((command, args) =>
     args[0] === "remote"
@@ -92,7 +119,11 @@ test("rejects missing or stale exact-head evidence", () => {
         args[0] === "remote" ? "https://github.com/eliware/demo.git" : "[]",
       ),
       log,
-      { headSha: "abc", runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] } },
+      {
+        headSha: "abc",
+        waitForCompletion: false,
+        runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
+      },
     ),
   ).toThrow("No passing");
 });

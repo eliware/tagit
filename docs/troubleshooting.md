@@ -8,7 +8,7 @@ Run `gh auth status` to check GitHub CLI access. Authenticate `gh` with access t
 
 Push the exact commit before you run `tagit preflight`. Wait for its Ubuntu CI job to pass. Tagit checks results for the exact commit.
 
-When an exact-SHA query returns no run, Tagit checks recent workflow runs and accepts only runs with the target commit SHA.
+When an exact-SHA query returns no run, Tagit checks recent workflow runs and accepts only runs with the target commit SHA. When both run-list queries return no result for the target SHA, Tagit retries them every 10 seconds for 60 seconds.
 
 For `release-wait`, Tagit also requires the run branch to be `main` or the release tag.
 
