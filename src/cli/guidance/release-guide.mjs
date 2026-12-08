@@ -1,8 +1,6 @@
 export default function releaseGuide() {
   return [
     "Release checklist:",
-    "- Complete the owner handoff.",
-    "- Confirm that Eliware Operations approved the exact version.",
     "- Run tagit preflight.",
     "- Set package.json to the requested version.",
     "- Run tagit release --version X.Y.Z.",

@@ -6,6 +6,7 @@
 
 - Upgrade `@eliware/common` and `@eliware/test` to 17.0.0.
 - Align repository metadata and contributor guidance with current Eliware Test conventions.
+- Remove generic operations guidance and operator-role messaging.
 
 ## 16.0.1 — 2026-12-02
 

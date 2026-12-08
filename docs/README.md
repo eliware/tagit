@@ -7,8 +7,7 @@ Use these guides to set up a target, check release readiness, and verify a relea
 1. Read the requirements guide before you install tagit.
 2. Configure the target repository to satisfy those requirements.
 3. Run `tagit preflight` from the target repository root.
-4. Follow the operations guide to prepare a release and request release approval.
-5. Read the command guide for command results and options.
+4. Read the command guide for command results and options.
 
 ## Guides
 
@@ -16,7 +15,6 @@ Use these guides to set up a target, check release readiness, and verify a relea
 - Read [commands](commands.md) for command names, options, results, and exit codes.
 - Read the [CLI reference](cli-reference.md) for help, version, option, and error behavior.
 - Read [error output](error-output.md) for credential redaction and output limits.
-- Read [operations](operations.md) for the owner handoff and DevOps release process.
 - Read [troubleshooting](troubleshooting.md) to resolve common setup and check failures.
 
 ## Scope

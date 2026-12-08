@@ -64,7 +64,7 @@ If Git reports a merge conflict, resolve the conflict and complete the merge bef
 
 ## A release command stops after a Git error
 
-Inspect local and remote branches and tags before you retry. Do not move or delete a release tag. Ask the release owner to reconcile the state when a push may have completed.
+Inspect local and remote branches and tags before you retry. Do not move or delete a release tag. Reconcile the observed state before retrying if a push may have completed.
 
 ## The target is a template repository
 

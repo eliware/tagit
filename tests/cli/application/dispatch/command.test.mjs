@@ -20,7 +20,8 @@ const deps = () => ({
 test("handles help at the command boundary", async () => {
   const help = deps();
   await dispatchCommand({ help: true }, help);
-  expect(help.output).toHaveBeenCalledWith(expect.stringContaining("Project owners may run only"));
+  expect(help.output).toHaveBeenCalledWith(expect.stringContaining("Usage: tagit"));
+  expect(help.output.mock.calls[0][0]).not.toContain("Ownership:");
 });
 
 test("uses console output when no output override is supplied", async () => {
@@ -50,7 +51,5 @@ test("dispatches simple and preflight commands", async () => {
 
   const noCommand = deps();
   await dispatchCommand({}, noCommand);
-  expect(noCommand.output).toHaveBeenCalledWith(
-    expect.stringContaining("Project owners may run only"),
-  );
+  expect(noCommand.output).toHaveBeenCalledWith(expect.stringContaining("Usage: tagit"));
 });

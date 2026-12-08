@@ -40,7 +40,6 @@ The package includes `bin/`, `src/`, `docs/`, `specs/`, `README.md`, `AGENTS.md`
 ## Usage
 
 Run commands from the target repository root. Read the [release notes](RELEASE_NOTES.md) for release history.
-Follow the [owner and DevOps handoff](docs/operations.md) before a release. Tagit does not deploy applications.
 
 ```text
 tagit <command> [options]

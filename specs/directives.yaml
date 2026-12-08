@@ -3,7 +3,7 @@ description: Specification for tagit release commands and repository checks.
 directives:
   - id: E-2010.0
     dos:
-      - Check release readiness, owner handoff, and post-release results for Eliware repositories.
+      - Check release readiness and post-release results for Eliware repositories.
       - Allow documented test output during validation.
       - Let release add an empty commit, then push main and its release tag.
       - >-

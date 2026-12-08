@@ -49,15 +49,7 @@ If a profile or its workflow does not exist, tagit skips that registry. A reposi
 
 For GHCR publication, the active Eliware Test conventions define the required workflow trigger, environment, and image push steps. Inspect those conventions when you add or change the workflow. Tagit checks that the published image has the expected version tag and digest.
 
-## Release behavior
-
-Before release, set `package.json` to the intended version and complete the owner handoff. Run `tagit release --version X.Y.Z` with the same version. Tagit runs preflight first. If preflight passes, tagit creates an empty commit, adds the `vX.Y.Z` tag, and pushes both refs to `main` atomically.
-
-Run `tagit release --version X.Y.Z --dry-run` to check that the package version matches. The command skips preflight, the release commit, the tag, the push, and publication.
-
-After it pushes the release commit and tag, the release command reports the `main` CI link and each applicable tag workflow link. It does not wait for workflows to complete. Run `tagit release-wait` to verify CI, applicable publication workflows, and registry visibility. When no publication workflow applies, release-wait ends after tagged-commit CI passes.
-
-If `.notag` exists, the release command reports that it skipped release actions. It does not create a release commit or tag, push release refs, or verify publication.
+See the [command guide](commands.md) for release commands and their behavior.
 
 ## Supported systems
 

@@ -1,7 +1,8 @@
 import helpText from "../../../src/cli/guidance/help-text.mjs";
-test("documents the owner and DevOps command boundary", () => {
-  expect(helpText()).toContain("Project owners can run notes, push, and preflight.");
-  expect(helpText()).toContain("DevOps can run release and release-wait after preflight passes.");
+test("does not describe operator roles", () => {
+  expect(helpText()).not.toContain("Ownership:");
+  expect(helpText()).not.toContain("Project owners");
+  expect(helpText()).not.toContain("DevOps");
 });
 
 test("documents release version and current-branch push behavior", () => {

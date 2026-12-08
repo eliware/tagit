@@ -12,6 +12,6 @@ export default function preflightGuide() {
     "- Windows CI is optional.",
     "- Require each Windows job to pass when one exists.",
     "- Run required smoke, integration, regression, and E2E checks when they apply.",
-    "A missing, expired, pending, cancelled, failed, or mismatched check blocks handoff.",
+    "A missing, expired, pending, cancelled, failed, or mismatched check blocks preflight.",
   ].join("\n");
 }
