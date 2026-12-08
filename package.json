@@ -1,6 +1,6 @@
 {
   "name": "@eliware/tagit",
-  "version": "16.0.1",
+  "version": "17.0.0",
   "type": "module",
   "description": "Deterministic release preflight and publication verification for Eliware packages.",
   "keywords": [
@@ -52,10 +52,10 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^16.0.0"
+    "@eliware/common": "^17.0.0"
   },
   "devDependencies": {
-    "@eliware/test": "^16.0.0"
+    "@eliware/test": "^17.0.0"
   },
   "jest": {
     "testEnvironment": "node",
@@ -104,7 +104,7 @@
     "url": "https://github.com/eliware/tagit/issues"
   },
   "eliware": {
-    "id": "E-1100",
+    "id": "E-2010",
     "apply": [
       "general",
       "application",

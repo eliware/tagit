@@ -1,7 +1,7 @@
-version: "16.0"
+version: "17.0"
 description: Specification for tagit release commands and repository checks.
 directives:
-  - id: E-1100.0
+  - id: E-2010.0
     dos:
       - Check release readiness, owner handoff, and post-release results for Eliware repositories.
       - Allow documented test output during validation.
@@ -13,7 +13,7 @@ directives:
       - Do not stage files, edit tracked content, deploy, publish, or make release decisions.
       - Do not infer a job operating system from its name.
     children:
-      - id: E-1100.0.0
+      - id: E-2010.0.0
         dos:
           - Accept v15 ci.yaml and npm.yaml workflows and check gates by publication profile.
           - Check npm.yaml only when npm-published applies.

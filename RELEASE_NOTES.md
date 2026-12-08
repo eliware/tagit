@@ -1,5 +1,12 @@
 # Release Notes
 
+## 17.0.0 — 2026-12-07
+
+### Changed
+
+- Upgrade `@eliware/common` and `@eliware/test` to 17.0.0.
+- Align repository metadata and contributor guidance with current Eliware Test conventions.
+
 ## 16.0.1 — 2026-12-02
 
 ### Changed

@@ -15,7 +15,6 @@ Deterministic release preflight and publication verification for Eliware package
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
 - [Configuration](#configuration)
-- [Operations](#operations)
 - [Commands](#commands)
 - [Exit codes](#exit-codes)
 - [Support](#support)
@@ -41,6 +40,7 @@ The package includes `bin/`, `src/`, `docs/`, `specs/`, `README.md`, `AGENTS.md`
 ## Usage
 
 Run commands from the target repository root. Read the [release notes](RELEASE_NOTES.md) for release history.
+Follow the [owner and DevOps handoff](docs/operations.md) before a release. Tagit does not deploy applications.
 
 ```text
 tagit <command> [options]
@@ -71,10 +71,6 @@ Keep credentials, secrets, private data, and runtime state out of Git. Tagit red
 ## Configuration
 
 Tagit does not require a configuration file.
-
-## Operations
-
-Follow the [owner and DevOps handoff](docs/operations.md) before a release. Tagit does not deploy applications.
 
 ## Commands
 
