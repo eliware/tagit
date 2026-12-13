@@ -2,7 +2,7 @@
 
 ## @eliware/tagit [![npm](https://img.shields.io/npm/v/@eliware/tagit)](https://www.npmjs.com/package/@eliware/tagit) [![License](https://img.shields.io/github/license/eliware/tagit)](https://github.com/eliware/tagit/blob/main/LICENSE) [![CI](https://github.com/eliware/tagit/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/tagit/actions/workflows/ci.yaml)
 
-Deterministic release preflight and publication verification for Eliware packages.
+Helps repository maintainers prepare release notes, check readiness, manage tags and publication, and verify releases.
 
 ## Table of Contents
 

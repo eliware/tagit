@@ -1,12 +1,13 @@
 # Release Notes
 
-## 17.0.0 — 2026-12-07
+## 19.0.0 — 2026-12-12
 
 ### Changed
 
-- Upgrade `@eliware/common` and `@eliware/test` to 17.0.0.
-- Align repository metadata and contributor guidance with current Eliware Test conventions.
-- Remove generic operations guidance and operator-role messaging.
+- Upgrade `@eliware/common` and `@eliware/test` to 19.0.0.
+- Use the approved package description and keyword set.
+- Correct the repository identifier to E-2010 and align its specifications with Eliware Test 19.
+- Remove generic operations and owner-role guidance from the README, user guides, and CLI help.
 
 ## 16.0.1 — 2026-12-02
 

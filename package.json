@@ -1,21 +1,16 @@
 {
   "name": "@eliware/tagit",
-  "version": "17.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "Deterministic release preflight and publication verification for Eliware packages.",
+  "description": "Helps repository maintainers prepare release notes, check readiness, manage tags and publication, and verify releases.",
   "keywords": [
-    "tagit",
-    "nodejs",
-    "cli",
-    "git",
+    "git-tags",
     "github-actions",
-    "release",
-    "release-automation",
-    "preflight",
-    "versioning",
+    "nodejs",
     "npm",
-    "ci",
-    "automation"
+    "release-automation",
+    "release-preflight",
+    "semantic-versioning"
   ],
   "private": false,
   "publishConfig": {
@@ -52,10 +47,10 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^17.0.0"
+    "@eliware/common": "^19.0.0"
   },
   "devDependencies": {
-    "@eliware/test": "^17.0.0"
+    "@eliware/test": "^19.0.0"
   },
   "jest": {
     "testEnvironment": "node",
