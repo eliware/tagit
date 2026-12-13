@@ -5,9 +5,8 @@
 ### Changed
 
 - Upgrade `@eliware/common` and `@eliware/test` to 19.0.0.
-- Use the approved package description and keyword set.
-- Correct the repository identifier to E-2010 and align its specifications with Eliware Test 19.
-- Remove generic operations and owner-role guidance from the README, user guides, and CLI help.
+- Update the package description and keywords to clarify its release and verification features.
+- Remove owner and operations handoff guidance from the README, user guides, and CLI help.
 
 ## 16.0.1 — 2026-12-02
 

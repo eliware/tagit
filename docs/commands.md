@@ -38,6 +38,8 @@ tagit preflight
 
 Run preflight from the target repository root on a clean `main` branch. It runs `npm test` and checks Ubuntu CI for the exact current commit. It also checks each Windows CI job when the workflow defines one. It reports blockers and exits with an error when a required check fails.
 
+If GitHub has not listed a run for the commit, tagit checks the exact-commit and recent-run queries again every 10 seconds for 60 seconds.
+
 The installed Eliware Test package runs the repository convention checks. These checks include package data, required files, workflows, tests, lint, type checks, audit, packaging, and coverage when the active profile requires them. Tagit checks the Git branch and worktree, then verifies GitHub Actions results for the current commit.
 
 Preflight does not accept `--dry-run`. It does not change files, commits, tags, or registry data.
