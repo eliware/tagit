@@ -19,10 +19,10 @@ Use these guides to set up a target, check release readiness, and verify a relea
 
 ## Scope
 
-Run tagit from the root of the repository that you want to check. Tagit supports packages, workspaces, infrastructure, documentation, and applications that do not publish packages.
+Run tagit from the root of the repository that you want to check. tagit supports packages, workspaces, infrastructure, documentation, and applications that do not publish packages.
 
 Each target needs `package.json`, `@eliware/test` as a development dependency, and an `npm test` script that runs `eliware-test`. Each target also needs `.github/workflows/ci.yaml`. Publication workflows are optional.
 
-Tagit checks release readiness and applicable publication. It does not deploy applications or edit GitOps repositories. A workflow link from `tagit release` means that the workflow started. It does not mean that the workflow passed.
+tagit checks release readiness and applicable publication. It does not deploy applications or edit GitOps repositories. A workflow link from `tagit release` means that the workflow started. It does not mean that the workflow passed.
 
-Tagit relies on the installed `@eliware/test` package for repository convention checks. Tagit also checks Git state and GitHub Actions results for the exact commit or release tag.
+tagit relies on the installed `@eliware/test` package for repository convention checks. tagit also checks Git state and GitHub Actions results for the exact commit or release tag.

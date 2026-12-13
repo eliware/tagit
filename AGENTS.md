@@ -6,7 +6,7 @@ See README.md for repository purpose, owner, and scope.
 
 ## Scope and boundaries
 
-Tagit does not deploy applications.
+tagit does not deploy applications.
 
 ## Layout
 

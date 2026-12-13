@@ -2,7 +2,7 @@
 
 ## Tools
 
-Install Node.js 26 or later, npm, Git, and GitHub CLI (`gh`). Tagit uses GitHub CLI to read GitHub Actions runs.
+Install Node.js 26 or later, npm, Git, and GitHub CLI (`gh`). tagit uses GitHub CLI to read GitHub Actions runs.
 
 Run `gh auth login` to authenticate GitHub CLI. Run `gh auth status` to confirm access to the target repository.
 
@@ -28,9 +28,9 @@ Set `scripts.test` to `eliware-test`. Add `@eliware/test` as a development depen
 
 For the `@eliware/test` repository, do not add itself as a development dependency. Set `scripts.test` to `node bin/eliware-test.mjs`.
 
-Preflight requires a clean worktree on the `main` branch. It runs the local `npm test` command and checks GitHub Actions for the exact current commit. Ubuntu CI must pass. Each Windows job must pass when the CI workflow defines one. Tagit reads runner labels from the CI workflow. A missing Windows job does not stop preflight.
+Preflight requires a clean worktree on the `main` branch. It runs the local `npm test` command and checks GitHub Actions for the exact current commit. Ubuntu CI must pass. Each Windows job must pass when the CI workflow defines one. tagit reads runner labels from the CI workflow. A missing Windows job does not stop preflight.
 
-If GitHub Actions has not listed a run, Tagit checks again every 10 seconds for 60 seconds.
+If GitHub Actions has not listed a run, tagit checks again every 10 seconds for 60 seconds.
 
 Run `npm test` before you run preflight to see local convention or test failures. Read the output and fix each blocker before you continue.
 
@@ -38,27 +38,27 @@ Run preflight after CI passes on the commit that you plan to release. If the com
 
 ## Publication profiles
 
-Publication is optional. Tagit checks a registry only when the package profile and matching workflow both exist.
+Publication is optional. tagit checks a registry only when the package profile and matching workflow both exist.
 
 | Profile in `package.json` | Required workflow             | Release check                                                               |
 | ------------------------- | ----------------------------- | --------------------------------------------------------------------------- |
 | `npm-published`           | `.github/workflows/npm.yaml`  | Check the publish job and confirm the exact package version appears in npm. |
 | `ghcr-published`          | `.github/workflows/ghcr.yaml` | Check the publish job and confirm the exact image tag and digest in GHCR.   |
 
-If a profile or its workflow does not exist, tagit skips that registry. A repository does not require a publication workflow. Name each npm or GHCR publishing job `publish`. Check the npm publish job for private packages when their profile and workflow apply. Tagit skips public npm visibility checks for private packages. An npm-published public package requires a valid package name.
+If a profile or its workflow does not exist, tagit skips that registry. A repository does not require a publication workflow. Name each npm or GHCR publishing job `publish`. Check the npm publish job for private packages when their profile and workflow apply. tagit skips public npm visibility checks for private packages. An npm-published public package requires a valid package name.
 
-For GHCR publication, the active Eliware Test conventions define the required workflow trigger, environment, and image push steps. Inspect those conventions when you add or change the workflow. Tagit checks that the published image has the expected version tag and digest.
+For GHCR publication, the active Eliware Test conventions define the required workflow trigger, environment, and image push steps. Inspect those conventions when you add or change the workflow. tagit checks that the published image has the expected version tag and digest.
 
 See the [command guide](commands.md) for release commands and their behavior.
 
 ## Supported systems
 
-The CI verification policy requires Ubuntu. It also requires each Windows job when the workflow defines one. Tagit does not directly test macOS. Shared Node.js and Git behavior may work on macOS, but this repository does not verify that support.
+The CI verification policy requires Ubuntu. It also requires each Windows job when the workflow defines one. tagit does not directly test macOS. Shared Node.js and Git behavior may work on macOS, but this repository does not verify that support.
 
 ## Settings and data
 
-No configuration file is required. Tagit uses the shared logger's default `info` level. Tagit runs as a command and exits after it completes. It stores no database or secret data.
+No configuration file is required. tagit uses the shared logger's default `info` level. tagit runs as a command and exits after it completes. It stores no database or secret data.
 
 The `upstream` command also requires an `upstream` Git remote. It uses `upstream/HEAD` when Git defines it. When Git does not define that reference, tagit uses `upstream/main`.
 
-Keep credentials, `.env` files, and private data out of Git. Tagit redacts recognized credentials from error output.
+Keep credentials, `.env` files, and private data out of Git. tagit redacts recognized credentials from error output.

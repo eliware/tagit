@@ -40,7 +40,7 @@ Run preflight from the target repository root on a clean `main` branch. It runs 
 
 If GitHub has not listed a run for the commit, tagit checks the exact-commit and recent-run queries again every 10 seconds for 60 seconds.
 
-The installed Eliware Test package runs the repository convention checks. These checks include package data, required files, workflows, tests, lint, type checks, audit, packaging, and coverage when the active profile requires them. Tagit checks the Git branch and worktree, then verifies GitHub Actions results for the current commit.
+The installed Eliware Test package runs the repository convention checks. These checks include package data, required files, workflows, tests, lint, type checks, audit, packaging, and coverage when the active profile requires them. tagit checks the Git branch and worktree, then verifies GitHub Actions results for the current commit.
 
 Preflight does not accept `--dry-run`. It does not change files, commits, tags, or registry data.
 
@@ -64,7 +64,7 @@ Replace `X.Y.Z` with the exact three-part version in `package.json`. The command
 
 The command runs preflight on the current commit. It then checks that `package.json` has the requested version. If both checks pass, tagit creates an empty release commit with the version and date. It adds the `vX.Y.Z` tag to that commit.
 
-Tagit pushes `main` and the tag to `origin` in one atomic operation. The operation updates both refs or leaves both unchanged. After the push, it reports links for the `main` CI run and each applicable tag workflow when GitHub lists them. It does not wait for workflows to complete. Run `tagit release-wait` to check CI, applicable publication workflows, and registry visibility.
+tagit pushes `main` and the tag to `origin` in one atomic operation. The operation updates both refs or leaves both unchanged. After the push, it reports links for the `main` CI run and each applicable tag workflow when GitHub lists them. It does not wait for workflows to complete. Run `tagit release-wait` to check CI, applicable publication workflows, and registry visibility.
 
 Use `--dry-run` to check that the requested version matches `package.json`. A release dry run skips preflight, the release commit, the tag, the push, and publication. A repository with a `.notag` file skips release actions.
 
@@ -74,17 +74,17 @@ Use `--dry-run` to check that the requested version matches `package.json`. A re
 tagit release-wait
 ```
 
-This command checks the highest reachable three-part semantic release tag. It skips prerelease tags and tags with commits outside the current branch. Do not pass `--version`. Tagit checks CI for the exact commit that the tag identifies. It checks npm or GHCR publication only when both the matching `eliware.apply` profile and its workflow file exist.
+This command checks the highest reachable three-part semantic release tag. It skips prerelease tags and tags with commits outside the current branch. Do not pass `--version`. tagit checks CI for the exact commit that the tag identifies. It checks npm or GHCR publication only when both the matching `eliware.apply` profile and its workflow file exist.
 
-Tagit orders eligible release tags by semantic version components. Commit dates do not determine which tag it selects.
+tagit orders eligible release tags by semantic version components. Commit dates do not determine which tag it selects.
 
-If the exact-commit query returns no runs, Tagit searches recent runs for the same workflow. It accepts only a run for the target commit on `main` or the release tag.
+If the exact-commit query returns no runs, tagit searches recent runs for the same workflow. It accepts only a run for the target commit on `main` or the release tag.
 
-For npm, the profile is `npm-published` and the workflow is `.github/workflows/npm.yaml`. For GHCR, the profile is `ghcr-published` and the workflow is `.github/workflows/ghcr.yaml`. Tagit checks a registry only when its profile and workflow file exist.
+For npm, the profile is `npm-published` and the workflow is `.github/workflows/npm.yaml`. For GHCR, the profile is `ghcr-published` and the workflow is `.github/workflows/ghcr.yaml`. tagit checks a registry only when its profile and workflow file exist.
 
-Tagit polls for CI and applicable publication runs to pass. It then checks registry visibility when publication applies. It reports progress during each check. It exits with an error if required CI, publication, or registry verification fails or remains active after polling stops. When no publication profile and matching workflow apply, release-wait ends after tagged-commit CI passes.
+tagit polls for CI and applicable publication runs to pass. It then checks registry visibility when publication applies. It reports progress during each check. It exits with an error if required CI, publication, or registry verification fails or remains active after polling stops. When no publication profile and matching workflow apply, release-wait ends after tagged-commit CI passes.
 
-Tagit checks each workflow for 30 attempts maximum, with a 10-second interval. It uses the same limit for registry visibility checks.
+tagit checks each workflow for 30 attempts maximum, with a 10-second interval. It uses the same limit for registry visibility checks.
 
 ## Merge from upstream
 

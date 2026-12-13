@@ -65,11 +65,11 @@ Read the [troubleshooting guide](docs/troubleshooting.md).
 
 ## Security
 
-Keep credentials, secrets, private data, and runtime state out of Git. Tagit redacts recognized credentials from error output.
+Keep credentials, secrets, private data, and runtime state out of Git. tagit redacts recognized credentials from error output.
 
 ## Configuration
 
-Tagit does not require a configuration file.
+tagit does not require a configuration file.
 
 ## Commands
 

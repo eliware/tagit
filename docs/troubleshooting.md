@@ -6,11 +6,11 @@ Run commands from the target repository root. Read the full error message and us
 
 Run `gh auth status` to check GitHub CLI access. Authenticate `gh` with access to the target repository when needed.
 
-Push the exact commit before you run `tagit preflight`. Wait for its Ubuntu CI job to pass. Tagit checks results for the exact commit.
+Push the exact commit before you run `tagit preflight`. Wait for its Ubuntu CI job to pass. tagit checks results for the exact commit.
 
-When an exact-SHA query returns no run, Tagit checks recent workflow runs and accepts only runs with the target commit SHA. When both run-list queries return no result for the target SHA, Tagit retries them every 10 seconds for 60 seconds.
+When an exact-SHA query returns no run, tagit checks recent workflow runs and accepts only runs with the target commit SHA. When both run-list queries return no result for the target SHA, tagit retries them every 10 seconds for 60 seconds.
 
-For `release-wait`, Tagit also requires the run branch to be `main` or the release tag.
+For `release-wait`, tagit also requires the run branch to be `main` or the release tag.
 
 Run preflight from a clean worktree on `main`. Commit or remove intended changes before you retry. Each Windows CI job must pass when the workflow defines one.
 
@@ -28,9 +28,9 @@ Set `package.json` to the version that you pass to `tagit release --version X.Y.
 
 Run `git tag --list` to inspect local tags. Run `git fetch --tags origin` to fetch tags from `origin`, then retry `tagit release-wait`.
 
-Tagit checks the highest reachable three-part semantic release tag, such as `v1.2.3`. It skips prerelease and non-version tags.
+tagit checks the highest reachable three-part semantic release tag, such as `v1.2.3`. It skips prerelease and non-version tags.
 
-If the selected tag cannot resolve to a reachable commit, Tagit reports an error. It does not check an older tag.
+If the selected tag cannot resolve to a reachable commit, tagit reports an error. It does not check an older tag.
 
 ## Release does not report a workflow link
 
@@ -42,9 +42,9 @@ If the tag does not exist, inspect the local branch and tag state. Resolve a pus
 
 ## A registry check does not run
 
-Tagit checks npm only when `eliware.apply` contains `npm-published` and `.github/workflows/npm.yaml` exists.
+tagit checks npm only when `eliware.apply` contains `npm-published` and `.github/workflows/npm.yaml` exists.
 
-Tagit checks GHCR only when `eliware.apply` contains `ghcr-published` and `.github/workflows/ghcr.yaml` exists.
+tagit checks GHCR only when `eliware.apply` contains `ghcr-published` and `.github/workflows/ghcr.yaml` exists.
 
 Add the matching profile and workflow when the repository publishes to a registry. When a profile or workflow is missing, release-wait checks CI and skips publication checks.
 
@@ -52,7 +52,7 @@ Add the matching profile and workflow when the repository publishes to a registr
 
 Open the publication workflow link and confirm that its publish job passed. Check that the exact package version or image tag exists in the registry.
 
-For npm, confirm that the package is public before you run a public visibility check. Tagit skips that check for private packages.
+For npm, confirm that the package is public before you run a public visibility check. tagit skips that check for private packages.
 
 For GHCR, confirm that the image has the expected version tag and digest. Confirm that GitHub CLI can access the package.
 
