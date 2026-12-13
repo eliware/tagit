@@ -1,5 +1,43 @@
 import readWorkflowMatrixValues from "../../../../../../src/github/runs/runner/workflow/matrix/values.mjs";
 
+test("reads inline runner matrix values", () => {
+  expect(
+    readWorkflowMatrixValues(
+      [
+        "    strategy:",
+        "      matrix:",
+        "        os: [ubuntu-latest, windows-latest]",
+        "    runs-on: ${{ matrix.os }}",
+      ],
+      "os",
+    ),
+  ).toEqual(["ubuntu-latest", "windows-latest"]);
+});
+
+test("reads block runner matrix values", () => {
+  expect(
+    readWorkflowMatrixValues(
+      [
+        "    strategy:",
+        "      matrix:",
+        "        os:",
+        "          - ",
+        "          - ubuntu-latest",
+        "          - windows-latest",
+        "        node: [20, 22]",
+        "    runs-on: ${{ matrix.os }}",
+      ],
+      "os",
+    ),
+  ).toEqual(["ubuntu-latest", "windows-latest"]);
+});
+
+test("reads one scalar matrix value", () => {
+  expect(
+    readWorkflowMatrixValues(["    strategy:", "      matrix:", "        os: ubuntu-latest"], "os"),
+  ).toEqual(["ubuntu-latest"]);
+});
+
 test.each([
   [[], "os"],
   [["    strategy:"], "os"],
