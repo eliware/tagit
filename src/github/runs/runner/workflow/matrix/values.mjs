@@ -1,3 +1,5 @@
+import parseWorkflowMatrixValues from "./parse-values.mjs";
+
 function indentation(line) {
   return line.length - line.trimStart().length;
 }
@@ -5,21 +7,6 @@ function indentation(line) {
 function keyValue(line, key) {
   const match = new RegExp(`^\\s*${key}\\s*:\\s*(.*)$`).exec(line);
   return match?.[1] ?? null;
-}
-
-function clean(value) {
-  return value.trim().replace(/^['"]|['"]$/g, "");
-}
-
-function parseValues(value, lines) {
-  if (value.startsWith("[") && value.endsWith("]"))
-    return value.slice(1, -1).split(",").map(clean).filter(Boolean);
-  if (value) return [clean(value)];
-  return lines
-    .map((line) => /^\s*-\s*(.+)$/.exec(line)?.[1])
-    .filter(Boolean)
-    .map(clean)
-    .filter(Boolean);
 }
 
 export default function readWorkflowMatrixValues(jobLines, matrixKey) {
@@ -49,5 +36,5 @@ export default function readWorkflowMatrixValues(jobLines, matrixKey) {
       blockLines.push(line);
     }
   }
-  return parseValues(keyValue(jobLines[axisIndex], matrixKey), blockLines);
+  return parseWorkflowMatrixValues(keyValue(jobLines[axisIndex], matrixKey), blockLines);
 }
