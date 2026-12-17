@@ -1,5 +1,12 @@
 # Release Notes
 
+## 19.2.0 — 2026-12-16
+
+### Changed
+
+- Upgrade `@eliware/common` and `@eliware/test` to 19.2.0.
+- Limit the `glob` and `minimatch` overrides to `@eliware/test`.
+
 ## 19.0.0 — 2026-12-12
 
 ### Changed
