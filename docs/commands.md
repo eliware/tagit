@@ -78,6 +78,8 @@ This command checks the highest reachable three-part semantic release tag. It sk
 
 tagit orders eligible release tags by semantic version components. Commit dates do not determine which tag it selects.
 
+The command accepts tags with or without the `v` prefix. It resolves annotated tags to their commits before it checks CI.
+
 If the exact-commit query returns no runs, tagit searches recent runs for the same workflow. It accepts only a run for the target commit on `main` or the release tag.
 
 For npm, the profile is `npm-published` and the workflow is `.github/workflows/npm.yaml`. For GHCR, the profile is `ghcr-published` and the workflow is `.github/workflows/ghcr.yaml`. tagit checks a registry only when its profile and workflow file exist.
