@@ -7,7 +7,11 @@ test("resolves a selected release tag to its reachable commit", () => {
     if (args[0] === "rev-list") return "abc\n";
     return "tag-object\n";
   });
-  expect(resolveLatestReleaseTag(exec)).toEqual({ version: "1.10.3", commitSha: "abc" });
+  expect(resolveLatestReleaseTag(exec)).toEqual({
+    version: "1.10.3",
+    commitSha: "abc",
+    tag: "v1.10.3",
+  });
   expect(exec).toHaveBeenNthCalledWith(1, "git", [
     "tag",
     "--merged",

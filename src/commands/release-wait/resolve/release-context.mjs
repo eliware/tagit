@@ -2,8 +2,10 @@ import readRepositoryName from "../../../repository/repository-name/read-reposit
 import releaseTag from "../../../policy/tag-policy.mjs";
 
 export default function resolveReleaseContext(execFileSync, version, release) {
-  const tag = releaseTag(version);
-  const resolvedSha = execFileSync("git", ["rev-parse", tag]).toString().trim();
+  const tag = release.tag ?? releaseTag(version);
+  const resolvedSha = execFileSync("git", ["rev-parse", `refs/tags/${tag}^{commit}`])
+    .toString()
+    .trim();
   if (resolvedSha !== release.commitSha)
     throw new Error(
       `Release tag ${tag} resolves to ${resolvedSha}, not the supplied commit ${release.commitSha}.`,

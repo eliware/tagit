@@ -18,7 +18,7 @@ test("verifies the latest release tag", async () => {
   ).resolves.toEqual({ version: "1.2.3", commitSha: "abc" });
   expect(verifyRelease).toHaveBeenCalledWith(execFileSync, {}, expect.anything(), {
     version: "1.2.3",
-    release: { commitSha: "abc" },
+    release: { commitSha: "abc", tag: "v1.2.3" },
     execFile: expect.any(Function),
   });
 });

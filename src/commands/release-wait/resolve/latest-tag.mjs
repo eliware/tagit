@@ -14,5 +14,5 @@ export default function resolveLatestReleaseTag(execFileSync) {
   const commitSha = execFileSync("git", ["rev-list", "-n", "1", tagObject]).toString().trim();
   execFileSync("git", ["merge-base", "--is-ancestor", commitSha, "HEAD"]);
   verifyReleaseTagStability(execFileSync, tag, tagObject);
-  return { version, commitSha };
+  return { version, commitSha, tag };
 }
