@@ -5,7 +5,7 @@ export default function reuseExistingReleaseTag(runGit, head, tag) {
   if (!existing) return { currentHead: head, tagReused: false };
   const { currentHead, existingTagHead } = validateCurrentHead(
     head,
-    runGit(["rev-parse", tag], { encoding: "utf8" }),
+    runGit(["rev-parse", `refs/tags/${tag}^{commit}`], { encoding: "utf8" }),
   );
   if (existingTagHead !== currentHead)
     throw new Error(

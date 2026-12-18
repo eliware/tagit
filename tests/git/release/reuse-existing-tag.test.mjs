@@ -16,7 +16,9 @@ test("reuses an existing release tag that points to HEAD", () => {
     currentHead: "abc123",
     tagReused: true,
   });
-  expect(runGit).toHaveBeenCalledWith(["rev-parse", "v1.2.3"], { encoding: "utf8" });
+  expect(runGit).toHaveBeenCalledWith(["rev-parse", "refs/tags/v1.2.3^{commit}"], {
+    encoding: "utf8",
+  });
 });
 
 test("rejects an existing tag that points away from HEAD", () => {

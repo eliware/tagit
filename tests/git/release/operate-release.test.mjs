@@ -44,7 +44,8 @@ test("reuses a tag already pointing at HEAD", () => {
   const exec = jest.fn((executable, args) => {
     if (executable === "git" && args.join(" ") === "rev-parse HEAD") return "abc123\n";
     if (executable === "git" && args.join(" ") === "tag --list v1.0.0") return "v1.0.0\n";
-    if (executable === "git" && args.join(" ") === "rev-parse v1.0.0") return "abc123\n";
+    if (executable === "git" && args.join(" ") === "rev-parse refs/tags/v1.0.0^{commit}")
+      return "abc123\n";
     if (executable === "git" && args[0] === "ls-remote") return "abc123\trefs/tags/v1.0.0\n";
     return "";
   });
@@ -57,7 +58,8 @@ test("rejects a tag that points at another commit", () => {
   const exec = jest.fn((executable, args) => {
     if (executable === "git" && args.join(" ") === "rev-parse HEAD") return "abc123\n";
     if (executable === "git" && args.join(" ") === "tag --list v1.0.0") return "v1.0.0\n";
-    if (executable === "git" && args.join(" ") === "rev-parse v1.0.0") return "def456\n";
+    if (executable === "git" && args.join(" ") === "rev-parse refs/tags/v1.0.0^{commit}")
+      return "def456\n";
     return "";
   });
   const logger = log();
@@ -71,7 +73,8 @@ test("rejects an existing tag with empty resolved output", () => {
   const exec = jest.fn((executable, args) => {
     if (executable === "git" && args.join(" ") === "rev-parse HEAD") return "abc123\n";
     if (executable === "git" && args.join(" ") === "tag --list v1.0.0") return "v1.0.0\n";
-    if (executable === "git" && args.join(" ") === "rev-parse v1.0.0") return undefined;
+    if (executable === "git" && args.join(" ") === "rev-parse refs/tags/v1.0.0^{commit}")
+      return undefined;
     return "";
   });
   expect(() => gitOperations(exec, {}, log(), "1.0.0")).toThrow(
