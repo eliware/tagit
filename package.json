@@ -1,6 +1,6 @@
 {
   "name": "@eliware/tagit",
-  "version": "19.2.0",
+  "version": "20.1.0",
   "type": "module",
   "description": "Helps repository maintainers prepare release notes, check readiness, manage tags and publication, and verify releases.",
   "keywords": [
@@ -47,10 +47,10 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^19.2.0"
+    "@eliware/common": "^20.1.0"
   },
   "devDependencies": {
-    "@eliware/test": "^19.2.0"
+    "@eliware/test": "^20.1.0"
   },
   "jest": {
     "testEnvironment": "node",
@@ -113,7 +113,7 @@
     "./tagit": "./bin/tagit.mjs",
     "./push": "./bin/push.mjs",
     "./upstream": "./bin/upstream.mjs",
-    "./cli": "./src/cli/application/public-api.mjs"
+    "./cli": "./bin/cli.mjs"
   },
   "overrides": {
     "@eliware/test": {

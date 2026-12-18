@@ -1,4 +1,20 @@
 import isCli from "../../../src/cli/application/is-cli.mjs";
+import * as cli from "../../../bin/cli.mjs";
+
+test("exports the public CLI helpers", () => {
+  expect(Object.keys(cli).sort()).toEqual([
+    "helpText",
+    "isCli",
+    "isHelp",
+    "parseOptions",
+    "preflightGuide",
+    "releaseGuide",
+  ]);
+  expect(cli.helpText()).toContain("Usage: tagit");
+  expect(cli.preflightGuide()).toContain("Preflight");
+  expect(cli.releaseGuide()).toContain("Release");
+  expect(cli.isCli(["node", "tagit"])).toBe(true);
+});
 test("recognizes supported executable names", () => {
   expect(isCli(["node", "tagit"])).toBe(true);
   expect(isCli(["node", "tagit.mjs"])).toBe(true);
