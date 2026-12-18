@@ -6,6 +6,10 @@
 
 - Upgrade `@eliware/common` and `@eliware/test` to 20.1.0.
 
+### Fixed
+
+- Accept an annotated release tag when its commit matches the current commit.
+
 ## 19.2.0 — 2026-12-16
 
 ### Changed

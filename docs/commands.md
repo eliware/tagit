@@ -64,6 +64,8 @@ Replace `X.Y.Z` with the exact three-part version in `package.json`. The command
 
 The command runs preflight on the current commit. It then checks that `package.json` has the requested version. If both checks pass, tagit creates an empty release commit with the version and date. It adds the `vX.Y.Z` tag to that commit.
 
+If the tag identifies the current commit, tagit uses the existing tag. The command accepts annotated tags.
+
 tagit pushes `main` and the tag to `origin` in one atomic operation. The operation updates both refs or leaves both unchanged. After the push, it reports links for the `main` CI run and each applicable tag workflow when GitHub lists them. It does not wait for workflows to complete. Run `tagit release-wait` to check CI, applicable publication workflows, and registry visibility.
 
 Use `--dry-run` to check that the requested version matches `package.json`. A release dry run skips preflight, the release commit, the tag, the push, and publication. A repository with a `.notag` file skips release actions.
