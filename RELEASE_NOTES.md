@@ -6,6 +6,10 @@
 
 - Upgrade `@eliware/common` and `@eliware/test` to 21.0.0.
 
+### Fixed
+
+- Reject scoped npm package names that start with a period during release verification.
+
 ## 20.1.0 — 2026-12-17
 
 ### Changed
