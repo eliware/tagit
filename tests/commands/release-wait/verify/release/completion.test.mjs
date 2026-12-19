@@ -29,9 +29,7 @@ test("ends after CI when no publication profile applies", async () => {
   const poll = jest.fn(async () => ({
     databaseId: 1,
     url: "ci-url",
-    jobs: [
-      { name: "validate", labels: ["ubuntu-latest"], status: "completed", conclusion: "success" },
-    ],
+    jobs: [{ name: "test", labels: ["ubuntu-latest"], status: "completed", conclusion: "success" }],
   }));
   await expect(verifyReleaseCompletion({ ...base, checkPublish: false, poll })).resolves.toEqual({
     repo: "eliware/demo",
@@ -48,9 +46,7 @@ test("ends after CI when no publication profile applies", async () => {
 test("returns after CI when publication checks find no targets", async () => {
   const poll = jest.fn(async () => ({
     databaseId: 1,
-    jobs: [
-      { name: "validate", labels: ["ubuntu-latest"], status: "completed", conclusion: "success" },
-    ],
+    jobs: [{ name: "test", labels: ["ubuntu-latest"], status: "completed", conclusion: "success" }],
   }));
   await expect(verifyReleaseCompletion({ ...base, checkPublish: true, poll })).resolves.toEqual({
     repo: "eliware/demo",
@@ -78,7 +74,7 @@ test("uses the default CI poller when no poll override is supplied", async () =>
         status: "completed",
         conclusion: "success",
         headSha: "abc",
-        jobs: [{ name: "validate", status: "completed", conclusion: "success" }],
+        jobs: [{ name: "test", status: "completed", conclusion: "success" }],
         url: "ci-url",
       }),
       "",
@@ -104,12 +100,13 @@ test("checks publication and registry after CI when the profile applies", async 
     .mockResolvedValueOnce({
       databaseId: 1,
       jobs: [
-        { name: "validate", labels: ["ubuntu-latest"], status: "completed", conclusion: "success" },
+        { name: "test", labels: ["ubuntu-latest"], status: "completed", conclusion: "success" },
       ],
     })
     .mockResolvedValueOnce({
       databaseId: 2,
       jobs: [
+        { name: "validate", status: "completed", conclusion: "success" },
         { name: "publish", labels: ["ubuntu-latest"], status: "completed", conclusion: "success" },
       ],
     });
@@ -145,12 +142,15 @@ test("checks GHCR publication when ghcr.yaml and its profile apply", async () =>
     readFileSync: () => JSON.stringify({ eliware: { apply: ["ghcr-published"] } }),
   };
   const jobs = [
+    { name: "validate", status: "completed", conclusion: "success" },
     { name: "publish", labels: ["ubuntu-latest"], status: "completed", conclusion: "success" },
   ];
   const poll = jest.fn(async ({ workflowPath }) => ({
     databaseId: workflowPath.endsWith("ghcr.yaml") ? 2 : 1,
     url: "run-url",
-    jobs,
+    jobs: workflowPath.endsWith("ghcr.yaml")
+      ? jobs
+      : [{ name: "test", status: "completed", conclusion: "success" }],
   }));
   const execFile = jest.fn((_command, _args, _options, callback) =>
     callback(

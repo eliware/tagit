@@ -1,12 +1,11 @@
-import evaluateJobPolicy from "../../evaluate-job-policy.mjs";
 import validateJobRecords from "../../validate/job-records.mjs";
-import addCompletedRunRunnerLabels from "./runner-labels.mjs";
 
-export default function evaluateCompletedRunJobs(data, runId, runnerLabelsByJobName = {}) {
-  const jobs = addCompletedRunRunnerLabels(
-    validateJobRecords(data.jobs, runId),
-    runnerLabelsByJobName,
-  );
-  const successful = (job) => job.status === "completed" && job.conclusion === "success";
-  return evaluateJobPolicy(jobs, successful);
+export default function evaluateCompletedRunJobs(data, runId) {
+  const jobs = validateJobRecords(data.jobs, runId);
+  const matching = jobs.filter((job) => job.name === "test");
+  const test =
+    matching.length === 1 &&
+    matching[0].status === "completed" &&
+    matching[0].conclusion === "success";
+  return { test, failed: !test };
 }

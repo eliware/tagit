@@ -6,6 +6,8 @@ test("builds a list command for an exact commit", () => {
     args: [
       "run",
       "list",
+      "--workflow",
+      "ci.yaml",
       "--commit",
       "abc",
       "--repo",

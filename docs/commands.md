@@ -36,7 +36,10 @@ This read-only command reports commits, changed files, and a short diff between 
 tagit preflight
 ```
 
-Run preflight from the target repository root on a clean `main` branch. It runs `npm test` and checks Ubuntu CI for the exact current commit. It also checks each Windows CI job when the workflow defines one. It reports blockers and exits with an error when a required check fails.
+Run preflight from the target repository root on a clean `main` branch. It runs `npm test` and checks the passing CI test job for the exact current commit. It reports blockers and exits with an error when a required check fails.
+
+The preflight JSON includes `checks.ci.test: true` when the CI test job passes.
+Eliware Test checks the workflow configuration. Publication checks require passing `validate` and `publish` jobs.
 
 If GitHub has not listed a run for the commit, tagit checks the exact-commit and recent-run queries again every 10 seconds for 60 seconds.
 

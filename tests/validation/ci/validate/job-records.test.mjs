@@ -1,12 +1,12 @@
 import validateJobRecords from "../../../../src/validation/ci/validate/job-records.mjs";
 
 test("accepts valid jobs", () => {
-  const jobs = [{ name: "ubuntu", status: "completed", conclusion: "success" }];
+  const jobs = [{ name: "test", status: "completed", conclusion: "success" }];
   expect(validateJobRecords(jobs, 1)).toBe(jobs);
 });
 
 test("accepts a queued job with a null conclusion", () => {
-  const jobs = [{ name: "ubuntu", status: "in_progress", conclusion: null }];
+  const jobs = [{ name: "test", status: "in_progress", conclusion: null }];
   expect(validateJobRecords(jobs, 1)).toBe(jobs);
 });
 

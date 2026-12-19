@@ -6,13 +6,13 @@ Run commands from the target repository root. Read the full error message and us
 
 Run `gh auth status` to check GitHub CLI access. Authenticate `gh` with access to the target repository when needed.
 
-Push the exact commit before you run `tagit preflight`. Wait for its Ubuntu CI job to pass. tagit checks results for the exact commit.
+Push the exact commit before you run `tagit preflight`. Wait for its CI test job to pass. tagit checks results for the exact commit.
 
 When an exact-SHA query returns no run, tagit checks recent workflow runs and accepts only runs with the target commit SHA. When both run-list queries return no result for the target SHA, tagit retries them every 10 seconds for 60 seconds.
 
 For `release-wait`, tagit also requires the run branch to be `main` or the release tag.
 
-Run preflight from a clean worktree on `main`. Commit or remove intended changes before you retry. Each Windows CI job must pass when the workflow defines one.
+Run preflight from a clean worktree on `main`. Commit or remove intended changes before you retry.
 
 If CI has not finished, wait for the exact commit run to pass. Then run `tagit preflight` again.
 

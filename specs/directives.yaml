@@ -43,4 +43,6 @@ directives:
             settings.
         donts:
           - Do not require .env.example in every target repository.
-          - Do not classify GitHub jobs by job name when runner labels exist.
+          - >-
+            Require the named test job in CI and the named validate and publish jobs in publication
+            workflows.

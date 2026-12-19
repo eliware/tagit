@@ -14,7 +14,7 @@ function successfulDetails(headSha = "abc") {
     status: "completed",
     conclusion: "success",
     headSha,
-    jobs: [{ name: "ubuntu-latest", status: "completed", conclusion: "success" }],
+    jobs: [{ name: "test", status: "completed", conclusion: "success" }],
   });
 }
 
@@ -23,7 +23,7 @@ function exactHeadExec(runList, runDetails) {
     if (args[0] === "remote") return "https://github.com/eliware/demo.git";
     if (args[0] === "api")
       return JSON.stringify({
-        jobs: [{ id: 10, name: "ubuntu-latest", labels: ["ubuntu-latest"] }],
+        jobs: [{ id: 10, name: "test", labels: ["ubuntu-latest"] }],
       });
     if (args[1] === "list") return runList;
     return runDetails;
@@ -39,7 +39,7 @@ test("verifies a successful exact-head Ubuntu run", () => {
     }),
   ).toMatchObject({
     runId: 1,
-    ubuntu: true,
+    test: true,
   });
 });
 
@@ -49,7 +49,7 @@ test("polls an in-progress exact-head run and rechecks it", () => {
     if (args[0] === "remote") return "https://github.com/eliware/demo.git";
     if (args[0] === "api")
       return JSON.stringify({
-        jobs: [{ id: 10, name: "ubuntu-latest", labels: ["ubuntu-latest"] }],
+        jobs: [{ id: 10, name: "test", labels: ["ubuntu-latest"] }],
       });
     if (args[1] === "list")
       return listed++ === 0
@@ -73,7 +73,7 @@ test("retries exact-head lookup when both run-list queries return no run", () =>
     if (args[0] === "remote") return "https://github.com/eliware/demo.git";
     if (args[0] === "api")
       return JSON.stringify({
-        jobs: [{ id: 10, name: "ubuntu-latest", labels: ["ubuntu-latest"] }],
+        jobs: [{ id: 10, name: "test", labels: ["ubuntu-latest"] }],
       });
     if (args[1] === "list") {
       listCalls += 1;
@@ -88,7 +88,7 @@ test("retries exact-head lookup when both run-list queries return no run", () =>
       runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
       waitSync,
     }),
-  ).toMatchObject({ runId: 5, ubuntu: true });
+  ).toMatchObject({ runId: 5, test: true });
   expect(waitSync).toHaveBeenCalledWith(10000);
   expect(listCalls).toBe(3);
 });
@@ -134,7 +134,7 @@ test("uses older successful exact-head evidence when the newest run failed", () 
     if (args[0] === "remote") return "https://github.com/eliware/demo.git";
     if (args[0] === "api")
       return JSON.stringify({
-        jobs: [{ id: 10, name: "ubuntu-latest", labels: ["ubuntu-latest"] }],
+        jobs: [{ id: 10, name: "test", labels: ["ubuntu-latest"] }],
       });
     if (args[1] === "list")
       return JSON.stringify([
@@ -160,5 +160,5 @@ test("rejects exact-head runs without passing Ubuntu evidence", () => {
       headSha: "abc",
       runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
     }),
-  ).toThrow("lacks a passing Ubuntu");
+  ).toThrow("lacks a successful test");
 });

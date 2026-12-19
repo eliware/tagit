@@ -14,6 +14,8 @@ test("builds a recent-run query for the selected repository", () => {
     fallbackArgs: [
       "run",
       "list",
+      "--workflow",
+      "ci.yaml",
       "--repo",
       "eliware/demo",
       "--limit",
@@ -30,6 +32,8 @@ test("builds a recent-run query for the default repository", () => {
     fallbackArgs: [
       "run",
       "list",
+      "--workflow",
+      "ci.yaml",
       "--limit",
       "1000",
       "--json",

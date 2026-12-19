@@ -7,6 +7,8 @@ export default function resolveExactHeadFallback(runs, headSha, repository) {
     fallbackArgs: [
       "run",
       "list",
+      "--workflow",
+      "ci.yaml",
       ...repoArg,
       "--limit",
       "1000",

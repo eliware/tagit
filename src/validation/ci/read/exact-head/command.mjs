@@ -12,6 +12,8 @@ export default function buildExactHeadRunCommand(headSha, repository, selectedRu
     : [
         "run",
         "list",
+        "--workflow",
+        "ci.yaml",
         "--commit",
         headSha,
         ...repoArg,

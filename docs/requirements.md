@@ -28,7 +28,7 @@ Set `scripts.test` to `eliware-test`. Add `@eliware/test` as a development depen
 
 For the `@eliware/test` repository, do not add itself as a development dependency. Set `scripts.test` to `node bin/eliware-test.mjs`.
 
-Preflight requires a clean worktree on the `main` branch. It runs the local `npm test` command and checks GitHub Actions for the exact current commit. Ubuntu CI must pass. Each Windows job must pass when the CI workflow defines one. tagit reads runner labels from the CI workflow. A missing Windows job does not stop preflight.
+Preflight requires a clean worktree on the `main` branch. It runs the local `npm test` command and checks GitHub Actions for the exact current commit. The CI workflow and its test job must pass. Eliware Test checks the workflow configuration.
 
 If GitHub Actions has not listed a run, tagit checks again every 10 seconds for 60 seconds.
 
@@ -55,7 +55,7 @@ See the [command guide](commands.md) for release commands and their behavior.
 
 ## Supported systems
 
-The CI verification policy requires Ubuntu. It also requires each Windows job when the workflow defines one. tagit does not directly test macOS. Shared Node.js and Git behavior may work on macOS, but this repository does not verify that support.
+CI verification requires a passing test job for the exact commit. Verification accepts any runner type.
 
 ## Settings and data
 

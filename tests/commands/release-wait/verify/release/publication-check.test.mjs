@@ -14,7 +14,10 @@ test("forwards polled publication runs and target data to verification", async (
   const fs = {};
   const poll = jest.fn(async () => ({
     databaseId: 8,
-    jobs: [{ name: "publish", status: "completed", conclusion: "success" }],
+    jobs: [
+      { name: "validate", status: "completed", conclusion: "success" },
+      { name: "publish", status: "completed", conclusion: "success" },
+    ],
   }));
   const workflow = { workflowPath: ".github/workflows/npm.yaml", profile: "npm" };
   const publication = {
@@ -55,7 +58,10 @@ test("forwards polled publication runs and target data to verification", async (
           ...workflow,
           run: {
             databaseId: 8,
-            jobs: [{ name: "publish", status: "completed", conclusion: "success" }],
+            jobs: [
+              { name: "validate", status: "completed", conclusion: "success" },
+              { name: "publish", status: "completed", conclusion: "success" },
+            ],
           },
         },
       ],

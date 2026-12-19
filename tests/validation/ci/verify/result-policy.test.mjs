@@ -24,6 +24,6 @@ test("builds a platform failure when passing runs lack Ubuntu", () => {
     [],
     "abc",
   );
-  expect(failure.message).toContain("lacks a passing Ubuntu job");
+  expect(failure.message).toContain("lacks a successful test job");
   expect(failure.message).toContain("windows [completed/success]");
 });

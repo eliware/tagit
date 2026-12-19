@@ -17,22 +17,17 @@ export default async function verifyRelease(
     execFile = defaultExecFile,
   } = {},
 ) {
-  const { repo, tag, headSha, runnerLabelsByJobName, publication } = prepareReleaseContext(
-    execFileSync,
-    fs,
-    {
-      version,
-      release,
-      maxPolls,
-      npmRetries,
-      pollMs,
-      npmRetryMs,
-    },
-  );
+  const { repo, tag, headSha, publication } = prepareReleaseContext(execFileSync, fs, {
+    version,
+    release,
+    maxPolls,
+    npmRetries,
+    pollMs,
+    npmRetryMs,
+  });
   const checkPublish = publication.workflows.length > 0;
   return verifyReleaseCompletion({
     fs,
-    runnerLabelsByJobName,
     execFile,
     log,
     repo,

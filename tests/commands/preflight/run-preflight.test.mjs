@@ -20,7 +20,7 @@ test("runs and reports exact-HEAD preflight checks", () => {
     strictRepository: true,
   });
   expect(log.info).toHaveBeenCalledWith(
-    "Preflight passed: local gates and exact-HEAD Ubuntu CI are green.",
+    "Preflight passed: local gates and the exact commit CI test job passed.",
   );
   expect(output).toHaveBeenCalledWith(JSON.stringify({ ok: true, checks }));
 });

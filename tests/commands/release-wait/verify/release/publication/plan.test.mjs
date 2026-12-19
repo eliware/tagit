@@ -4,7 +4,10 @@ import verifyReleasePublicationWorkflowPlan from "../../../../../../src/commands
 const successfulRun = (profile, url = "publish-url") => ({
   profile,
   run: {
-    jobs: [{ name: "publish", status: "completed", conclusion: "success", url }],
+    jobs: [
+      { name: "validate", status: "completed", conclusion: "success" },
+      { name: "publish", status: "completed", conclusion: "success", url },
+    ],
   },
 });
 
@@ -71,13 +74,16 @@ test("rejects publication planning when a publish job does not pass", () => {
         isPrivate: false,
       },
       publicationRuns: [
-        { profile: "npm", run: { jobs: [{ name: "validate", conclusion: "success" }] } },
+        {
+          profile: "npm",
+          run: { jobs: [{ name: "validate", status: "completed", conclusion: "success" }] },
+        },
       ],
       repo: "eliware/demo",
       tag: "v1.0.0",
       log: { info: jest.fn() },
     }),
-  ).toThrow("lacks a passing publish job");
+  ).toThrow("lacks a successful publish job");
 });
 
 test("rejects publication planning when a workflow does not complete", () => {
