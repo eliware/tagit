@@ -8,9 +8,7 @@ export default function readNpmPublicationName(packageData) {
   const validName =
     packageName &&
     packageName.length <= 214 &&
-    (scopedName
-      ? scopedName[2] !== "." && scopedName[2] !== ".."
-      : unscopedName && !/^[._]/.test(packageName));
+    (scopedName ? !scopedName[2].startsWith(".") : unscopedName && !/^[._]/.test(packageName));
   if (packageName && !validName)
     throw new Error("package.json name is invalid for publication verification.");
   return packageName;

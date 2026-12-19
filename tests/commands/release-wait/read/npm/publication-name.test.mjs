@@ -5,9 +5,8 @@ test.each(["demo", "@eliware/demo", "demo_1", "demo.name"])(
   (name) => expect(readNpmPublicationName({ name, private: false })).toBe(name),
 );
 
-test.each(["@eliware/.private", "@eliware/_private"])(
-  "accepts a scoped npm name that begins with %s",
-  (name) => expect(readNpmPublicationName({ name, private: false })).toBe(name),
+test.each(["@eliware/_private"])("accepts a scoped npm name that begins with %s", (name) =>
+  expect(readNpmPublicationName({ name, private: false })).toBe(name),
 );
 
 test("allows a missing package name for a private package", () => {
@@ -23,6 +22,8 @@ test.each([
   "@/bad",
   "@_eliware/demo",
   "@.eliware/demo",
+  "@eliware/.private",
+  "@eliware/..",
   "Demo",
   "_demo",
   ".demo",
