@@ -1,4 +1,4 @@
-import recoverNotesDiff from "./buffer.mjs";
+import recoverNotesDiff from "./diff-buffer.mjs";
 
 export default function readNotesDiff(execFileSync, tag) {
   try {

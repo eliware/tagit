@@ -1,14 +1,8 @@
-import selectLatestReleaseTag from "./select-latest-tag.mjs";
-import verifyReleaseTagStability from "./tag-stability.mjs";
+import readTagSelection from "./tag/selection.mjs";
+import verifyReleaseTagStability from "./tag/stability.mjs";
 
 export default function resolveLatestReleaseTag(execFileSync) {
-  const tags = execFileSync("git", ["tag", "--merged", "HEAD", "--sort=-version:refname"])
-    .toString()
-    .split(/\r?\n/)
-    .map((tag) => tag.trim())
-    .filter(Boolean);
-  const tag = selectLatestReleaseTag(tags);
-  const version = tag.replace(/^v/, "");
+  const { tag, version } = readTagSelection(execFileSync);
   const tagRef = `refs/tags/${tag}`;
   const tagObject = execFileSync("git", ["rev-parse", tagRef]).toString().trim();
   const commitSha = execFileSync("git", ["rev-list", "-n", "1", tagObject]).toString().trim();

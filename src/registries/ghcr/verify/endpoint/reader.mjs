@@ -1,5 +1,5 @@
 import execFileCommand from "../../../../process/async/exec-file-command.mjs";
-import resolvePersonalGhcrVersionsPath from "./fallback.mjs";
+import readPersonalGhcrVersions from "./fallback-reader.mjs";
 
 export default async function readGhcrVersionsOutput(execFile, owner, imageName) {
   const organizationPath = `/orgs/${encodeURIComponent(owner)}/packages/container/${encodeURIComponent(imageName)}/versions`;
@@ -11,7 +11,6 @@ export default async function readGhcrVersionsOutput(execFile, owner, imageName)
       organizationPath,
     ]);
   } catch (error) {
-    const personalPath = resolvePersonalGhcrVersionsPath(owner, imageName, error);
-    return execFileCommand(execFile, "gh", ["api", "--paginate", "--slurp", personalPath]);
+    return readPersonalGhcrVersions(execFile, owner, imageName, error);
   }
 }

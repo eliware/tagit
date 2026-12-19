@@ -1,4 +1,4 @@
-import recoverNotesDiff from "../../../../src/commands/notes/read/buffer.mjs";
+import recoverNotesDiff from "../../../../src/commands/notes/read/diff-buffer.mjs";
 
 test("trims and limits partial diff output", () => {
   const error = { code: "ENOBUFS", stdout: `  ${"x".repeat(12002)}  ` };
