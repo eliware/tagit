@@ -1,4 +1,4 @@
-import parseWorkflowMatrixValues from "./parse-values.mjs";
+import readMatrixAxisValues from "./axis-values.mjs";
 
 function indentation(line) {
   return line.length - line.trimStart().length;
@@ -29,12 +29,9 @@ export default function readWorkflowMatrixValues(jobLines, matrixKey) {
   );
   if (axisIndex < 0) return [];
   const axisIndent = indentation(jobLines[axisIndex]);
-  const blockLines = [];
-  if (!keyValue(jobLines[axisIndex], matrixKey)) {
-    for (const line of jobLines.slice(axisIndex + 1)) {
-      if (indentation(line) <= axisIndent) break;
-      blockLines.push(line);
-    }
-  }
-  return parseWorkflowMatrixValues(keyValue(jobLines[axisIndex], matrixKey), blockLines);
+  return readMatrixAxisValues(
+    keyValue(jobLines[axisIndex], matrixKey),
+    jobLines.slice(axisIndex + 1),
+    axisIndent,
+  );
 }
