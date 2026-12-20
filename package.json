@@ -1,6 +1,6 @@
 {
   "name": "@eliware/tagit",
-  "version": "21.0.0",
+  "version": "23.0.0",
   "type": "module",
   "description": "Helps repository maintainers prepare release notes, check readiness, manage tags and publication, and verify releases.",
   "keywords": [
@@ -47,10 +47,10 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^21.0.0"
+    "@eliware/common": "^23.0.0"
   },
   "devDependencies": {
-    "@eliware/test": "^21.0.0"
+    "@eliware/test": "^23.0.0"
   },
   "jest": {
     "testEnvironment": "node",

@@ -1,4 +1,4 @@
-version: "21.0"
+version: "23.0"
 description: Specification for tagit release commands and repository checks.
 directives:
   - id: E-2010.0
