@@ -12,6 +12,9 @@
 
 - Report CI success for the exact commit in preflight JSON.
 - Limit exact-commit and recent-run searches to the CI workflow.
+- Reject release tags with and without a `v` prefix when they identify different commits.
+- Mark incomplete Git diff output in the notes report.
+- Restore the public upstream module exports.
 
 ## 21.0.0 — 2026-12-19
 

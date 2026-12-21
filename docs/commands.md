@@ -28,7 +28,7 @@ Read the [CLI reference](cli-reference.md) for help, version, option, error, and
 tagit notes
 ```
 
-This read-only command reports commits, changed files, and a short diff between the latest Git tag and the current commit. The file list and diff omit `package-lock.json`, coverage, `node_modules`, and Jest result files. Read the full diff before you write release notes. The command does not suggest a version or change files. It requires at least one Git tag.
+This read-only command reports commits, changed files, and a short diff between the latest Git tag and the current commit. The file list and diff omit `package-lock.json`, coverage, `node_modules`, and Jest result files. Read the full diff before you write release notes. The command does not suggest a version or change files. It requires at least one Git tag. If Git exceeds the output limit, the report marks the diff as incomplete.
 
 ## Check release readiness
 
@@ -83,13 +83,15 @@ This command checks the highest reachable three-part semantic release tag. It sk
 
 tagit orders eligible release tags by semantic version components. Commit dates do not determine which tag it selects.
 
-The command accepts tags with or without the `v` prefix. It resolves annotated tags to their commits before it checks CI.
+The command accepts tags with or without the `v` prefix. It resolves annotated tags to their commits before it checks CI. If both forms exist for the selected version, they must identify the same commit.
 
 If the exact-commit query returns no runs, tagit searches recent runs for the same workflow. It accepts only a run for the target commit on `main` or the release tag.
 
 For npm, the profile is `npm-published` and the workflow is `.github/workflows/npm.yaml`. For GHCR, the profile is `ghcr-published` and the workflow is `.github/workflows/ghcr.yaml`. tagit checks a registry only when its profile and workflow file exist.
 
-tagit polls for CI and applicable publication runs to pass. It then checks registry visibility when publication applies. It reports progress during each check. It exits with an error if required CI, publication, or registry verification fails or remains active after polling stops. When no publication profile and matching workflow apply, release-wait ends after tagged-commit CI passes.
+tagit polls for CI and applicable publication runs to pass. The CI workflow requires a passing `test` job. Each publication workflow requires passing `validate` and `publish` jobs. tagit reports links to the workflows and required jobs.
+
+After the jobs pass, tagit checks registry visibility when publication applies. For private npm packages, tagit skips the public visibility check. It reports progress during each check. It exits with an error if required CI, publication, or registry verification fails or remains active after polling stops. When no publication profile and matching workflow apply, release-wait ends after tagged-commit CI passes.
 
 tagit checks each workflow for 30 attempts maximum, with a 10-second interval. It uses the same limit for registry visibility checks.
 

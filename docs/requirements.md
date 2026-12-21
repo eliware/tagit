@@ -42,12 +42,12 @@ For scoped npm packages, do not start the scope or package name with a period.
 
 Publication is optional. tagit checks a registry only when the package profile and matching workflow both exist.
 
-| Profile in `package.json` | Required workflow             | Release check                                                               |
-| ------------------------- | ----------------------------- | --------------------------------------------------------------------------- |
-| `npm-published`           | `.github/workflows/npm.yaml`  | Check the publish job and confirm the exact package version appears in npm. |
-| `ghcr-published`          | `.github/workflows/ghcr.yaml` | Check the publish job and confirm the exact image tag and digest in GHCR.   |
+| Profile in `package.json` | Required workflow             | Release check                                                                                         |
+| ------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `npm-published`           | `.github/workflows/npm.yaml`  | Check the validation and publish jobs. For public packages, confirm the exact version appears in npm. |
+| `ghcr-published`          | `.github/workflows/ghcr.yaml` | Check the validation and publish jobs. Confirm the exact image tag and digest in GHCR.                |
 
-If a profile or its workflow does not exist, tagit skips that registry. A repository does not require a publication workflow. Name each npm or GHCR publishing job `publish`. Check the npm publish job for private packages when their profile and workflow apply. tagit skips public npm visibility checks for private packages. An npm-published public package requires a valid package name.
+If a profile or its workflow does not exist, tagit skips that registry. A repository does not require a publication workflow. Name the validation job `validate` and the publishing job `publish` in each applicable workflow. Check the npm publish job for private packages when their profile and workflow apply. tagit skips public npm visibility checks for private packages. An npm-published public package requires a valid package name.
 
 For GHCR publication, the active Eliware Test conventions define the required workflow trigger, environment, and image push steps. Inspect those conventions when you add or change the workflow. tagit checks that the published image has the expected version tag and digest.
 

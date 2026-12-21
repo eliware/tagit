@@ -32,6 +32,8 @@ tagit checks the highest reachable three-part semantic release tag, such as `v1.
 
 If the selected tag cannot resolve to a reachable commit, tagit reports an error. It does not check an older tag.
 
+If both forms of the selected version exist, check that they identify the same commit. Inspect the refs before you retry. Do not move a release tag.
+
 ## Release does not report a workflow link
 
 Check if the release commit and tag reached `origin` before you retry the release command. Run `git log -1 --oneline` and `git ls-remote --tags origin vX.Y.Z` to check the pushed refs.
@@ -50,7 +52,7 @@ Add the matching profile and workflow when the repository publishes to a registr
 
 ## Registry visibility checks fail
 
-Open the publication workflow link and confirm that its publish job passed. Check that the exact package version or image tag exists in the registry.
+Open the publication workflow link and confirm that its `validate` and `publish` jobs passed. Check that the exact package version or image tag exists in the registry.
 
 For npm, confirm that the package is public before you run a public visibility check. tagit skips that check for private packages.
 
