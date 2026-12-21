@@ -7,5 +7,15 @@ export default function readTagSelection(execFileSync) {
     .map((tag) => tag.trim())
     .filter(Boolean);
   const tag = selectLatestReleaseTag(tags);
-  return { tag, version: tag.replace(/^v/, "") };
+  const version = tag.replace(/^v/, "");
+  const prefixed = `v${version}`;
+  if (tags.includes(version) && tags.includes(prefixed)) {
+    const resolveCommit = (name) =>
+      execFileSync("git", ["rev-parse", `refs/tags/${name}^{commit}`])
+        .toString()
+        .trim();
+    if (resolveCommit(tag) !== resolveCommit(version))
+      throw new Error(`Release tags ${tag} and ${version} identify different commits.`);
+  }
+  return { tag, version };
 }

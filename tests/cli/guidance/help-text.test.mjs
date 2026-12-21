@@ -7,7 +7,7 @@ test("does not describe operator roles", () => {
 
 test("documents release version and current-branch push behavior", () => {
   expect(helpText()).toContain("release --version X.Y.Z");
-  expect(helpText()).toContain("Use the version set in package.json.");
+  expect(helpText()).toContain("Require X.Y.Z to match package.json.");
   expect(helpText()).toContain("Show the installed tagit version at the command root.");
   expect(helpText()).toContain("For release, check that --version matches package.json.");
   expect(helpText()).toContain("Push existing commits from the current branch.");

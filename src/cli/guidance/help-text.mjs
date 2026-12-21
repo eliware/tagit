@@ -12,7 +12,7 @@ export default function helpText() {
     "  push [--dry-run]          Push existing commits from the current branch.",
     "                            Do not stage untracked files.",
     "                            Show CI links.",
-    "  release --version X.Y.Z  Use the version set in package.json.",
+    "  release --version X.Y.Z  Require X.Y.Z to match package.json.",
     "  release-wait              Check the release after it starts.",
     "",
     "Standalone executable:",

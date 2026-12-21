@@ -17,3 +17,7 @@ test("reports a buffer limit when Git provides no partial text", () => {
     "diff unavailable",
   );
 });
+
+test("marks short partial output as truncated", () => {
+  expect(recoverNotesDiff({ code: "ENOBUFS", stdout: "partial" })).toContain("diff truncated");
+});
