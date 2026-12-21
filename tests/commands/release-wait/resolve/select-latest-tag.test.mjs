@@ -38,3 +38,8 @@ test.each([[["1.10.3", "v1.10.3"]], [["v1.10.3", "1.10.3"]]])(
     expect(selectLatestReleaseTag(tags)).toBe("v1.10.3");
   },
 );
+
+test("ignores tags with repeated version prefixes", () => {
+  expect(selectLatestReleaseTag(["vv9.0.0", "v1.2.3"])).toBe("v1.2.3");
+  expect(() => selectLatestReleaseTag(["vv9.0.0"])).toThrow("not a semantic");
+});

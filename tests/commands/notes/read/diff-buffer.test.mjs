@@ -10,3 +10,10 @@ test("rethrows errors that do not include partial buffer output", () => {
   expect(() => recoverNotesDiff(error)).toThrow(error);
   expect(() => recoverNotesDiff({ code: "ENOBUFS" })).toThrow();
 });
+
+test("reports a buffer limit when Git provides no partial text", () => {
+  expect(recoverNotesDiff({ code: "ENOBUFS", stdout: "" })).toContain("diff unavailable");
+  expect(recoverNotesDiff({ code: "ENOBUFS", stdout: Buffer.alloc(0) })).toContain(
+    "diff unavailable",
+  );
+});
