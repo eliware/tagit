@@ -1,10 +1,10 @@
 # Release Notes
 
-## 23.0.0 — 2026-12-20
+## 24.0.0 — 2026-12-21
 
 ### Changed
 
-- Upgrade `@eliware/common` and `@eliware/test` to 23.0.0.
+- Upgrade `@eliware/common` and `@eliware/test` to 24.0.0.
 - Verify the named CI test job without requiring a fixed runner platform.
 - Require passing `validate` and `publish` jobs for applicable publication workflows.
 
