@@ -1,3 +1,4 @@
+import * as upstream from "../../../bin/upstream.mjs";
 import isCli from "../../../src/cli/application/is-cli.mjs";
 import * as cli from "../../../bin/cli.mjs";
 
@@ -27,4 +28,9 @@ test("recognizes supported executable names", () => {
   expect(isCli(["node"])).toBe(false);
   expect(isCli(["node", "/opt/tagit/bin/tagit.mjs"])).toBe(true);
   expect(isCli(["node", "/opt/test.mjs"])).toBe(false);
+});
+
+test("exports the public upstream helpers", () => {
+  expect(typeof upstream.runUpstream).toBe("function");
+  expect(upstream.isCli).toBe(isCli);
 });
