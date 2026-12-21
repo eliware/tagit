@@ -11,7 +11,6 @@ export default async function runReleaseCiPollAttempt({
   log,
   workflowPath,
   workflowLabel,
-  runnerLabelsByJobName,
 }) {
   const candidate = await readReleaseCiCandidate(execFile, repo, headSha, tag, workflowPath);
   if (!candidate) return null;
@@ -21,6 +20,5 @@ export default async function runReleaseCiPollAttempt({
     log,
     workflowLabel,
     workflowPath,
-    runnerLabelsByJobName,
   });
 }

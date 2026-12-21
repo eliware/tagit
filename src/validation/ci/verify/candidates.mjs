@@ -5,11 +5,10 @@ export default function verifyCiCandidates(
   log,
   candidates,
   headSha,
-  runnerLabelsByJobName,
   verifyRun = verifyCompletedRun,
 ) {
   for (const run of candidates) {
-    const result = verifyRun(execFileSync, log, run, headSha, runnerLabelsByJobName);
+    const result = verifyRun(execFileSync, log, run, headSha);
     if (result) return result;
   }
   return null;

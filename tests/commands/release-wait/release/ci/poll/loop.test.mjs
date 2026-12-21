@@ -19,7 +19,6 @@ function pollOptions(overrides = {}) {
     log: { info: jest.fn() },
     workflowPath: ".github/workflows/ci.yaml",
     workflowLabel: "CI",
-    runnerLabelsByJobName: {},
     ...overrides,
   };
 }

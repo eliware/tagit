@@ -9,13 +9,7 @@ import waitSyncDefault from "../../../../process/timing/wait-sync.mjs";
 export default function verifyLatestCi(
   execFileSync,
   log,
-  {
-    headSha,
-    repository = null,
-    waitForCompletion = true,
-    runnerLabelsByJobName = {},
-    waitSync = waitSyncDefault,
-  } = {},
+  { headSha, repository = null, waitForCompletion = true, waitSync = waitSyncDefault } = {},
   pollAttempt = 0,
   selectedRun = null,
 ) {
@@ -23,7 +17,7 @@ export default function verifyLatestCi(
   const repo = repository ?? readRepositoryName(execFileSync);
   const { repoArg, runs } = readExactHeadRuns(execFileSync, headSha, repo, selectedRun);
   const { candidates, pending } = selectExactHeadEvidence(runs, headSha);
-  const result = verifyCiCandidates(execFileSync, log, candidates, headSha, runnerLabelsByJobName);
+  const result = verifyCiCandidates(execFileSync, log, candidates, headSha);
   if (result) return result;
   const retried = retryExactHeadCi(
     {
@@ -36,7 +30,6 @@ export default function verifyLatestCi(
       waitForCompletion,
       headSha,
       repository: repo,
-      runnerLabelsByJobName,
       waitSync,
     },
     verifyLatestCi,

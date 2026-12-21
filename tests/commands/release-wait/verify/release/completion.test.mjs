@@ -3,7 +3,6 @@ import verifyReleaseCompletion from "../../../../../src/commands/release-wait/ve
 
 const base = {
   fs: { existsSync: () => false },
-  runnerLabelsByJobName: { validate: ["ubuntu"] },
   execFile: (_command, _args, _options, callback) => callback(null, '"1.0.0"', ""),
   log: { info: jest.fn() },
   repo: "eliware/demo",

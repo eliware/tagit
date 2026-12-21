@@ -11,7 +11,6 @@ export default function retryExactHeadCi(options, verifyLatestCi) {
     waitForCompletion,
     headSha,
     repository,
-    runnerLabelsByJobName,
     waitSync,
   } = options;
   return pollExactHeadCi({
@@ -28,7 +27,7 @@ export default function retryExactHeadCi(options, verifyLatestCi) {
       verifyLatestCi(
         execFileSync,
         log,
-        { headSha, repository, waitForCompletion: true, runnerLabelsByJobName, waitSync },
+        { headSha, repository, waitForCompletion: true, waitSync },
         nextAttempt,
         null,
       ),

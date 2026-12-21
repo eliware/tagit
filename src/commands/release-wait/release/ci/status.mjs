@@ -11,7 +11,6 @@ export default async function pollReleaseCi({
   log,
   workflowPath = ".github/workflows/ci.yaml",
   workflowLabel = "CI",
-  runnerLabelsByJobName = {},
 }) {
   return runReleaseCiPollLoop({
     execFile,
@@ -24,6 +23,5 @@ export default async function pollReleaseCi({
     log,
     workflowPath,
     workflowLabel,
-    runnerLabelsByJobName,
   });
 }

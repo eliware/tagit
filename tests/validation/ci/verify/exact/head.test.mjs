@@ -30,12 +30,11 @@ function exactHeadExec(runList, runDetails) {
   });
 }
 
-test("verifies a successful exact-head Ubuntu run", () => {
+test("verifies a successful exact-head run", () => {
   const exec = exactHeadExec(successfulRun(), successfulDetails());
   expect(
     verifyLatestCi(exec, log, {
       headSha: "abc",
-      runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
     }),
   ).toMatchObject({
     runId: 1,
@@ -61,7 +60,6 @@ test("polls an in-progress exact-head run and rechecks it", () => {
   expect(
     verifyLatestCi(exec, log, {
       headSha: "abc",
-      runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
     }),
   ).toMatchObject({ runId: 2 });
 });
@@ -85,7 +83,6 @@ test("retries exact-head lookup when both run-list queries return no run", () =>
   expect(
     verifyLatestCi(exec, log, {
       headSha: "abc",
-      runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
       waitSync,
     }),
   ).toMatchObject({ runId: 5, test: true });
@@ -105,7 +102,6 @@ test("does not poll an in-progress run when completion waiting is disabled", () 
     verifyLatestCi(exec, log, {
       headSha: "abc",
       waitForCompletion: false,
-      runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
     }),
   ).toThrow("No passing");
   expect(exec.mock.calls.some(([, args]) => args[1] === "watch")).toBe(false);
@@ -122,7 +118,6 @@ test("rejects missing or stale exact-head evidence", () => {
       {
         headSha: "abc",
         waitForCompletion: false,
-        runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
       },
     ),
   ).toThrow("No passing");
@@ -147,7 +142,6 @@ test("uses older successful exact-head evidence when the newest run failed", () 
   expect(
     verifyLatestCi(exec, log, {
       headSha: "abc",
-      runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
     }),
   ).toMatchObject({ runId: 3 });
   expect(viewed).toBe(1);
@@ -158,7 +152,6 @@ test("rejects exact-head runs without passing Ubuntu evidence", () => {
   expect(() =>
     verifyLatestCi(exec, log, {
       headSha: "abc",
-      runnerLabelsByJobName: { "ubuntu-latest": ["ubuntu"] },
     }),
   ).toThrow("lacks a successful test");
 });

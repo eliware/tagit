@@ -14,7 +14,6 @@ export default async function runReleaseCiPollLoop({
   log,
   workflowPath,
   workflowLabel,
-  runnerLabelsByJobName,
 }) {
   for (let poll = 0; poll < maxPolls; poll += 1) {
     try {
@@ -27,7 +26,6 @@ export default async function runReleaseCiPollLoop({
         log,
         workflowPath,
         workflowLabel,
-        runnerLabelsByJobName,
       });
       if (isCompleteReleaseCiPollResult(result)) return result;
     } catch (error) {

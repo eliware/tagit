@@ -5,7 +5,6 @@ import checkReleasePublication from "./publication-check.mjs";
 
 export default async function verifyReleaseCompletion({
   fs,
-  runnerLabelsByJobName,
   execFile,
   log,
   repo,
@@ -38,7 +37,6 @@ export default async function verifyReleaseCompletion({
     log,
     repo,
     tag,
-    runnerLabelsByJobName,
   });
   if (!checkPublish) return { repo, tag, headSha, ci: true, npm: false, ghcr: false };
   return checkReleasePublication({
