@@ -1,6 +1,6 @@
 import check from "../../../../../../src/commands/release-wait/verify/release/ci/check.mjs";
 import { jest } from "@jest/globals";
-test("checks CI and rejects missing test jobs", async () => {
+test("checks CI and reports the workflow", async () => {
   const poll = jest.fn(async () => ({
     jobs: [{ name: "test", status: "completed", conclusion: "success", url: "job" }],
   }));
@@ -10,5 +10,4 @@ test("checks CI and rejects missing test jobs", async () => {
     workflowPath: ".github/workflows/ci.yaml",
     workflowLabel: "CI",
   });
-  await expect(check({ ...options, poll: async () => ({ jobs: [] }) })).rejects.toThrow();
 });

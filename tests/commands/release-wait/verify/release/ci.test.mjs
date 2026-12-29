@@ -1,5 +1,9 @@
 import verifyReleaseCi from "../../../../../src/commands/release-wait/verify/release/ci.mjs";
 
+test("rejects a missing test job", () => {
+  expect(() => verifyReleaseCi({ jobs: [] })).toThrow();
+});
+
 test("returns accepted optional Windows jobs from release CI verification", () => {
   const windowsJob = {
     name: "test",
