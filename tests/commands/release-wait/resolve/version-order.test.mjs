@@ -17,3 +17,8 @@ test("compares versions with and without a v prefix", () => {
 test("compares large components without number precision loss", () => {
   expect(compareVersions("v9007199254740993.0.0", "v9007199254740992.0.0")).toBeGreaterThan(0);
 });
+
+test("orders versions with extra components", () => {
+  expect(compareVersions("v1.2.3.4", "v1.2.3")).toBeGreaterThan(0);
+  expect(compareVersions("v1.2.3", "v1.2.3.4")).toBeLessThan(0);
+});

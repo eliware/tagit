@@ -8,8 +8,9 @@ function compareComponents(left, right) {
 export default function compareVersions(left, right) {
   const leftParts = left.replace(/^v/, "").split(".");
   const rightParts = right.replace(/^v/, "").split(".");
-  for (let index = 0; index < leftParts.length; index += 1) {
-    const difference = compareComponents(leftParts[index], rightParts[index]);
+  const componentCount = Math.max(leftParts.length, rightParts.length);
+  for (let index = 0; index < componentCount; index += 1) {
+    const difference = compareComponents(leftParts[index] ?? "0", rightParts[index] ?? "0");
     if (difference !== 0) return difference;
   }
   return 0;
