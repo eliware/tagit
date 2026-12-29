@@ -24,5 +24,5 @@ export default function satisfiesDeclaredRange(version, range) {
   if (declared[0] > 0) return actual[0] === declared[0] && compareVersion(actual, declared) >= 0;
   if (declared[1] > 0)
     return actual[0] === 0 && actual[1] === declared[1] && compareVersion(actual, declared) >= 0;
-  return actual[0] === 0 && actual[1] === 0 && actual[2] === declared[2];
+  return actual.every((part, index) => part === declared[index]);
 }

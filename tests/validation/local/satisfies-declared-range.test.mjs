@@ -16,6 +16,8 @@ test("checks caret ranges for major and zero-major versions", () => {
   expect(satisfiesDeclaredRange("0.3.0", "^0.2.3")).toBe(false);
   expect(satisfiesDeclaredRange("0.0.3", "^0.0.3")).toBe(true);
   expect(satisfiesDeclaredRange("0.0.4", "^0.0.3")).toBe(false);
+  expect(satisfiesDeclaredRange("0.0.0", "^0.0.0")).toBe(true);
+  expect(satisfiesDeclaredRange("0.0.1", "^0.0.0")).toBe(false);
 });
 
 test("rejects unsupported ranges and invalid versions", () => {
