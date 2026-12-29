@@ -22,3 +22,9 @@ test("reports malformed primitive and null job entries", () => {
 test("reports malformed object details", () => {
   expect(() => validateJobRecords([{}], 1)).toThrow("{}");
 });
+
+test("reports malformed circular job objects without throwing a type error", () => {
+  const job = {};
+  job.self = job;
+  expect(() => validateJobRecords([job], 1)).toThrow("[unserializable object]");
+});

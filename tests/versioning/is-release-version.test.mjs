@@ -10,3 +10,7 @@ test.each(["", "v1.2.3", "01.2.3", "1.2", "1.2.3-beta", null])(
     expect(isReleaseVersion(version)).toBe(false);
   },
 );
+
+test("rejects components beyond the safe integer range", () => {
+  expect(isReleaseVersion("9007199254740993.0.0")).toBe(false);
+});

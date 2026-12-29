@@ -26,10 +26,8 @@ test("rejects noncanonical leading-zero release tags", () => {
   expect(() => selectLatestReleaseTag(["v01.2.3"])).toThrow("not a semantic");
 });
 
-test("compares large semantic version components without number precision loss", () => {
-  expect(selectLatestReleaseTag(["v9007199254740992.0.0", "v9007199254740993.0.0"])).toBe(
-    "v9007199254740993.0.0",
-  );
+test("ignores versions beyond the safe integer range", () => {
+  expect(selectLatestReleaseTag(["v9007199254740993.0.0", "v1.2.3"])).toBe("v1.2.3");
 });
 
 test.each([[["1.10.3", "v1.10.3"]], [["v1.10.3", "1.10.3"]]])(

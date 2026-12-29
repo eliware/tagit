@@ -9,3 +9,9 @@ test("rejects repeated version options", () => {
 test("accepts one version option", () => {
   expect(() => validateVersionOptionDuplicates(["--version"])).not.toThrow();
 });
+
+test("rejects mixed version option aliases", () => {
+  expect(() => validateVersionOptionDuplicates(["--version", "1.2.3", "-v"])).toThrow(
+    "Duplicate option: --version",
+  );
+});

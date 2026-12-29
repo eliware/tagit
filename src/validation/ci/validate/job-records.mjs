@@ -17,7 +17,7 @@ export default function validateJobRecords(jobs, runId) {
     const details = malformed
       .map(
         ({ job, index }) =>
-          `job ${index + 1}: ${job === null ? "null" : typeof job === "object" ? JSON.stringify(job) : typeof job}`,
+          `job ${index + 1}: ${job === null ? "null" : typeof job === "object" ? safeJson(job) : typeof job}`,
       )
       .join("; ");
     throw new Error(
@@ -25,4 +25,12 @@ export default function validateJobRecords(jobs, runId) {
     );
   }
   return jobs;
+}
+
+function safeJson(value) {
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return "[unserializable object]";
+  }
 }

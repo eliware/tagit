@@ -1,3 +1,10 @@
+import parseSemver from "./parse-semver.mjs";
+
 export default function isReleaseVersion(value) {
-  return /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(value ?? "");
+  try {
+    parseSemver(value);
+    return true;
+  } catch {
+    return false;
+  }
 }
