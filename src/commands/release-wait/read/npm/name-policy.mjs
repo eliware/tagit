@@ -1,6 +1,4 @@
-export default function readNpmPublicationName(packageData) {
-  const packageName = typeof packageData?.name === "string" ? packageData.name : null;
-  const isPrivate = Boolean(packageData?.private);
+export default function validateNpmPublicationName(packageName, isPrivate) {
   if (!packageName && !isPrivate)
     throw new Error("Public package.json must declare a name for npm publication verification.");
   const scopedName = packageName?.match(/^@([a-z0-9][a-z0-9._-]*)\/([a-z0-9._-]+)$/);
