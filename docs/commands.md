@@ -16,7 +16,7 @@ Run tagit without a global install:
 npx --yes @eliware/tagit --help
 ```
 
-The package provides `tagit`, `push`, and `upstream` commands. The `push` command runs the same action as `tagit push`.
+The package provides `tagit`, `push`, and `upstream` commands. Run `push --help` to show push options. The `push` command runs the same action as `tagit push`.
 
 Run `tagit <command>` for `notes`, `preflight`, `push`, `release`, and `release-wait`. Run `upstream` as its own command.
 
@@ -79,11 +79,11 @@ Use `--dry-run` to check that the requested version matches `package.json`. A re
 tagit release-wait
 ```
 
-This command checks the highest reachable three-part semantic release tag. It skips prerelease tags and tags with commits outside the current branch. Do not pass `--version`. tagit checks CI for the exact commit that the tag identifies. It checks npm or GHCR publication only when both the matching `eliware.apply` profile and its workflow file exist.
+This command checks the highest reachable three-part semantic release tag. It skips prerelease tags, malformed tags, and tags with commits outside the current branch. Each version component must be at most the safe integer limit. Do not pass `--version`. tagit checks CI for the exact commit that the tag identifies. It checks npm or GHCR publication only when both the matching `eliware.apply` profile and its workflow file exist.
 
 tagit orders eligible release tags by semantic version components. Commit dates do not determine which tag it selects.
 
-The command accepts tags with or without the `v` prefix. It resolves annotated tags to their commits before it checks CI. If both forms exist for the selected version, they must identify the same commit.
+The command accepts tags with or without one `v` prefix. It resolves annotated tags to their commits before it checks CI. If both forms exist for the selected version, they must identify the same commit.
 
 If the exact-commit query returns no runs, tagit searches recent runs for the same workflow. It accepts only a run for the target commit on `main` or the release tag.
 

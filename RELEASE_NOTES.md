@@ -5,9 +5,20 @@
 ### Changed
 
 - Upgrade `@eliware/common` and `@eliware/test` to 27.0.0.
-- Remove Windows-only platform support and tests.
-- Remove the validation-only Dev deployment and preserve the NAS deployment.
-- Use lowercase eliware project names in reader-facing prose.
+- Remove Windows-only process support and tests. Keep local npm execution on Enterprise Linux.
+- Remove the validation-only Dev deployment and preserve the NAS deployment commands.
+- Use lowercase eliware project names in reader-facing documentation and release notes.
+- Refactor workflow job parsing, release target checks, tag alias checks, and output truncation.
+
+### Fixed
+
+- Accept valid scoped npm package names with a package segment that starts with a period.
+- Compare every numeric component when ordering release tags and reject repeated `v` prefixes.
+- Reject release versions with components above the safe integer limit.
+- Reject duplicate version options when callers use both `--version` and `-v`.
+- Match `^0.0.0` only with the exact `0.0.0` version.
+- Report malformed circular CI job data without a serialization error.
+- Show push command help from the standalone `push` command and keep its version query read-only.
 
 ## 24.0.0 — 2026-12-21
 

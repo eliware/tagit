@@ -38,7 +38,7 @@ Run preflight after CI passes on the commit that you plan to release. If the com
 
 ## Publication profiles
 
-For scoped npm packages, do not start the scope or package name with a period.
+For scoped npm packages, keep the scope name valid and do not use `.` or `..` as the package name. A scoped package name may start with a period.
 
 Publication is optional. tagit checks a registry only when the package profile and matching workflow both exist.
 

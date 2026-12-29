@@ -4,7 +4,7 @@ Use this guide for command help, version queries, option rules, and exit codes.
 
 ## Help and version
 
-Run `tagit --help` or `tagit -h` to show command help. Run `tagit --version` or `tagit -v` to show the installed version. Do not combine help and version options.
+Run `tagit --help` or `tagit -h` to show command help. Run `push --help` or `push -h` to show push help. Run `tagit --version`, `tagit -v`, `push --version`, or `push -v` to show the installed version. Do not combine help and version options.
 
 ## Option rules
 
@@ -16,7 +16,7 @@ The `release` command requires `--version X.Y.Z`, which must match `package.json
 
 Commands return `0` when they pass. They return `1` for invalid input, failed checks, or operating errors.
 
-A bad option, repeated option, unknown argument, or missing required value returns `1`.
+A bad option, repeated option, unknown argument, or missing required value returns `1`. Reject duplicate version options across `--version` and `-v`.
 
 ## Test coverage
 
