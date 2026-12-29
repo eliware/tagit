@@ -1,4 +1,4 @@
-import readNpmPublicationName from "./npm/publication-name.mjs";
+import readNpmPublicationName from "./npm/name.mjs";
 
 export default function readNpmPublicationTarget(fs, packageData) {
   const npmWorkflow = fs.existsSync(".github/workflows/npm.yaml");
