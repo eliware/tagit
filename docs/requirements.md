@@ -14,7 +14,7 @@ Install tagit with `npm install --global @eliware/tagit`. Run `tagit --help` to 
 
 Every target must include `package.json` and a `.github/workflows/ci.yaml` workflow. This includes workspaces, infrastructure, documentation, and applications that do not publish packages. A publication workflow is optional.
 
-The active Eliware Test profile can require other repository files and checks. Read `node_modules/@eliware/test/specs/conventions/` for the current rules and complete list of checks.
+The active eliware Test profile can require other repository files and checks. Read `node_modules/@eliware/test/specs/conventions/` for the current rules and complete list of checks.
 
 Run these commands from the target repository root to add the test package and test command:
 
@@ -28,7 +28,7 @@ Set `scripts.test` to `eliware-test`. Add `@eliware/test` as a development depen
 
 For the `@eliware/test` repository, do not add itself as a development dependency. Set `scripts.test` to `node bin/eliware-test.mjs`.
 
-Preflight requires a clean worktree on the `main` branch. It runs the local `npm test` command and checks GitHub Actions for the exact current commit. The CI workflow and its test job must pass. Eliware Test checks the workflow configuration.
+Preflight requires a clean worktree on the `main` branch. It runs the local `npm test` command and checks GitHub Actions for the exact current commit. The CI workflow and its test job must pass. eliware Test checks the workflow configuration.
 
 If GitHub Actions has not listed a run, tagit checks again every 10 seconds for 60 seconds.
 
@@ -49,7 +49,7 @@ Publication is optional. tagit checks a registry only when the package profile a
 
 If a profile or its workflow does not exist, tagit skips that registry. A repository does not require a publication workflow. Name the validation job `validate` and the publishing job `publish` in each applicable workflow. Check the npm publish job for private packages when their profile and workflow apply. tagit skips public npm visibility checks for private packages. An npm-published public package requires a valid package name.
 
-For GHCR publication, the active Eliware Test conventions define the required workflow trigger, environment, and image push steps. Inspect those conventions when you add or change the workflow. tagit checks that the published image has the expected version tag and digest.
+For GHCR publication, the active eliware Test conventions define the required workflow trigger, environment, and image push steps. Inspect those conventions when you add or change the workflow. tagit checks that the published image has the expected version tag and digest.
 
 See the [command guide](commands.md) for release commands and their behavior.
 

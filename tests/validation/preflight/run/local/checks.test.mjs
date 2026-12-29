@@ -1,5 +1,4 @@
 import { jest } from "@jest/globals";
-import processCommand from "../../../../../src/validation/local/process/command.mjs";
 import runLocalChecks from "../../../../../src/validation/preflight/run/local/checks.mjs";
 
 const fs = {
@@ -26,10 +25,9 @@ test("runs the declared shared test command", () => {
 test("uses the shell-free npm runner", () => {
   const run = jest.fn();
   runLocalChecks(run, fs);
-  expect(run).toHaveBeenCalledWith(...processCommand("npm", ["test"]), {
+  expect(run).toHaveBeenCalledWith("npm", ["test"], {
     stdio: "pipe",
     timeout: 180000,
-    ...(processCommand("npm", ["test"])[0] === "cmd.exe" ? { windowsVerbatimArguments: true } : {}),
   });
 });
 

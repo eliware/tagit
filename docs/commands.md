@@ -39,11 +39,11 @@ tagit preflight
 Run preflight from the target repository root on a clean `main` branch. It runs `npm test` and checks the passing CI test job for the exact current commit. It reports blockers and exits with an error when a required check fails.
 
 The preflight JSON includes `checks.ci.test: true` when the CI test job passes.
-Eliware Test checks the workflow configuration. Publication checks require passing `validate` and `publish` jobs.
+eliware Test checks the workflow configuration. Publication checks require passing `validate` and `publish` jobs.
 
 If GitHub has not listed a run for the commit, tagit checks the exact-commit and recent-run queries again every 10 seconds for 60 seconds.
 
-The installed Eliware Test package runs the repository convention checks. These checks include package data, required files, workflows, tests, lint, type checks, audit, packaging, and coverage when the active profile requires them. tagit checks the Git branch and worktree, then verifies GitHub Actions results for the current commit.
+The installed eliware Test package runs the repository convention checks. These checks include package data, required files, workflows, tests, lint, type checks, audit, packaging, and coverage when the active profile requires them. tagit checks the Git branch and worktree, then verifies GitHub Actions results for the current commit.
 
 Preflight does not accept `--dry-run`. It does not change files, commits, tags, or registry data.
 

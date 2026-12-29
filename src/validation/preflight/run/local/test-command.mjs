@@ -1,12 +1,9 @@
 import localTestCommandFailure from "./failure.mjs";
-import processCommand from "../../../local/process/command.mjs";
-import processOptions from "../../../local/process/options.mjs";
 
 export default function runLocalTestCommand(execFileSync, check, timeoutMs) {
   const [executable, args] = check[1];
   try {
-    const [command, commandArgs] = processCommand(executable, args);
-    execFileSync(command, commandArgs, processOptions(command, timeoutMs));
+    execFileSync(executable, args, { stdio: "pipe", timeout: timeoutMs });
     return { result: { passed: true }, failure: null };
   } catch (error) {
     return {

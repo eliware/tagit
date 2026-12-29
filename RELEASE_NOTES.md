@@ -1,5 +1,14 @@
 # Release Notes
 
+## 27.0.0 — 2026-12-29
+
+### Changed
+
+- Upgrade `@eliware/common` and `@eliware/test` to 27.0.0.
+- Remove Windows-only platform support and tests.
+- Remove the validation-only Dev deployment and preserve the NAS deployment.
+- Use lowercase eliware project names in reader-facing prose.
+
 ## 24.0.0 — 2026-12-21
 
 ### Changed
@@ -139,7 +148,7 @@
 - Check CI and applicable publication runs at the same time after the release push. Report their links without waiting for those runs to pass.
 - Check completed CI jobs before `tagit release` reports a completed run. Keep full CI, publication, and registry checks in `tagit release-wait`.
 - Check personal GHCR packages when the organization package endpoint returns 404.
-- Use Eliware Test v15.0.1 and refresh the dependency lockfile.
+- Use eliware Test v15.0.1 and refresh the dependency lockfile.
 - Expand setup, command, release, and troubleshooting guides. Align repository guidance with the v15 conventions.
 - Split release checks, workflow parsing, registry handling, and CLI policies into focused modules.
 
@@ -166,8 +175,8 @@
 
 ### Changed
 
-- Align repository conventions, GitHub Actions, Knit, package metadata, and specifications with Eliware Test v13, v14, and v15.
-- Use Eliware Test v15 and `@eliware/common` v15 for package checks and shared utilities.
+- Align repository conventions, GitHub Actions, Knit, package metadata, and specifications with eliware Test v13, v14, and v15.
+- Use eliware Test v15 and `@eliware/common` v15 for package checks and shared utilities.
 - Check npm or GHCR publication only when its package profile and matching workflow apply.
 - Use `.github/workflows/npm.yaml` for npm publication checks.
 - Require CI for the exact tagged commit and classify jobs from workflow runner labels.
@@ -213,7 +222,7 @@
 
 ### Added
 
-- Apply Eliware Test v11 and v12 rules to package data, contributor rules, workflows, docs, and package contents.
+- Apply eliware Test v11 and v12 rules to package data, contributor rules, workflows, docs, and package contents.
 - Check exact-commit CI before release actions. Require Ubuntu CI and each Windows job that exists.
 - Keep Windows CI optional when the workflow has no Windows job.
 - Check release CI and required registry publication for the exact commit and version.
@@ -224,7 +233,7 @@
 
 ### Changed
 
-- Use Eliware Test v12 for aggregate validation and the required Jest and Istanbul profile.
+- Use eliware Test v12 for aggregate validation and the required Jest and Istanbul profile.
 - Use `redactText` from `@eliware/common`. Remove the direct `@eliware/redact` dependency.
 - Report release-wait progress before each CI and registry check. Report one line for each npm visibility check.
 - Keep package publication in the GitHub workflow. Use npm Trusted Publishing and provenance.
